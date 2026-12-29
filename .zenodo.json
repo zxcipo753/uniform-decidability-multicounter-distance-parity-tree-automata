@@ -1,9 +1,9 @@
 {
-  "title": "Uniform Decidability of Boundedness for Multi-Counter Distance–Parity Tree Automata",
+  "title": "Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We decide whether one finite counter bound suffices to accept every full infinite binary tree by a given one-way alternating parity tree automaton. The automaton has any finite number of independent counters with increment, idle and reset operations. The algorithm returns a bound on positive instances. The main step concerns the player refuting acceptance on a fixed tree. After a computable decrease of the cap, this player needs only a bounded number of copies of each position, independently of both caps and of the tree. We prove this by ordering the counters by their last resets and separating resets according to the largest priority in the interval they close. A finite game then produces words on which each outcome can have its own accepting run. We eliminate the common bound in this game using finite products of path profiles.",
+  "description": "We decide whether a single counter bound suffices to accept every full infinite binary tree by a one-way alternating parity automaton with any finite number of independent unguarded increment, idle and reset counters. For two such automata we decide the boundedness preorder f ≼ g and mutual domination. We compute a left bound for each right bound on positive instances. On failure we find a right sublevel on which the left value is unbounded and construct a regular counterexample to each proposed left cap. The proof compresses refutations on arbitrary trees and eliminates the left bound before replacing the right-hand strategies. A regular language agreeing with the finite domain on regular trees gives an exact test for eventual constancy under any regular input restriction. On success we compute the least stabilizing threshold and a parity automaton for the limit. The decision results include checked B costs and dual S sublevels. When one strategy must keep every B report at most n and every S report strictly above the same n, stabilization is Σ⁰₂-complete with one counter of each kind under alternation or two of each under nondeterminism. Uniform universality is Σ⁰₁-complete for a nondeterministic automaton with one pair. The reductions give increasing families, and those with one pair use no resets and at most one report per counter per play.\n\nThe accompanying verify.py runs finite regression checks on games, counter updates, response tables, path profiles, cutoff witnesses and mixed-threshold constructions.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata",
