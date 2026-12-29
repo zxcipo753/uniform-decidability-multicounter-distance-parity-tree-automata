@@ -1,0 +1,27 @@
+{
+  "title": "Uniform Decidability of Boundedness for Multi-Counter Distance–Parity Tree Automata",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We decide whether one finite counter bound suffices to accept every full infinite binary tree by a given one-way alternating parity tree automaton. The automaton has any finite number of independent counters with increment, idle and reset operations. The algorithm returns a bound on positive instances. The main step concerns the player refuting acceptance on a fixed tree. After a computable decrease of the cap, this player needs only a bounded number of copies of each position, independently of both caps and of the tree. We prove this by ordering the counters by their last resets and separating resets according to the largest priority in the interval they close. A finite game then produces words on which each outcome can have its own accepting run. We eliminate the common bound in this game using finite products of path profiles.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata",
+      "scheme": "url",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
