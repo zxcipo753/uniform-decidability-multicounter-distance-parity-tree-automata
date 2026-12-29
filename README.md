@@ -1,10 +1,12 @@
 # Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata
 
-[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026 · v1.1.0
+[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026 · v1.1.1
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff)
 
-This work previously appeared as [*Uniform Decidability of Boundedness for Multi-Counter Distance–Parity Tree Automata*](https://doi.org/10.5281/zenodo.25757615). The present paper extends the comparison theorem to alternation on both sides, decides stabilization at a possibly proper limit, and identifies an undecidable shared-threshold test.
+[Published manuscript (v1.1.0)](https://doi.org/10.5281/zenodo.25760380) · [All published versions](https://doi.org/10.5281/zenodo.25757614)
+
+This local candidate adds a Stage-1 Lean 4 companion to the published manuscript. The mathematical statements and proofs are unchanged.
 
 ## Results
 
@@ -29,15 +31,31 @@ Section 11 requires one strategy to make every B report at most $n$ and every S 
 
 The one-pair reductions use no resets and at most one report per counter per play under non-destructive reporting. The two-pair construction uses repeated reports and resets. The exact classification of stabilization for one nondeterministic pair remains open here.
 
+## Stage-1 Lean 4 companion
+
+In the totalized model the development proves 7 of 20 numbered results, namely Lemmas 2, 4, 9, 10, 11 and 17 and Corollary 13. Lemma 17 includes both leastness and agreement on regular trees. Theorems 1, 3, 8, 14, 16 and 18–20, Lemmas 5 and 15, Corollaries 6 and 12 and Proposition 7 remain partial. The 27 groups of open obligations are listed in `SCOPE.md` and `verification.json` inside the archive. The uniform decision algorithm remains open in Lean.
+
+The separate archive **`MulticounterDistanceParity-lean4-stage1-v111.tar.gz`** has SHA-256 `7d4e53061109c75845ceccb94ffe2565acaf8e5cd5bb710086c22f9e3af3ed3e`. Place it beside `main.tex` and `verify.py`. From that directory, use Python 3.12 or later for filtered extraction, with XZ available for the offline check. The files are at the archive root. Extract into a new directory.
+
+```sh
+printf '%s  %s\n' '7d4e53061109c75845ceccb94ffe2565acaf8e5cd5bb710086c22f9e3af3ed3e' 'MulticounterDistanceParity-lean4-stage1-v111.tar.gz' | shasum -a 256 -c -
+mkdir stage1
+python3 -m tarfile --filter data -e MulticounterDistanceParity-lean4-stage1-v111.tar.gz stage1
+python3 -I -B -W error stage1/verify_artifact.py main.tex
+python3 -I -B -W error stage1/coverage.py main.tex
+```
+
+The first script checks the archived evidence against both recorded builds. It accepts either the v1.1.0 manuscript or this candidate and can also run without a manuscript argument. The second prints the statement map for the supplied source. Neither command reruns a proof kernel.
+
 ## Reproduction
 
-Run from the directory containing the paper with Python 3.8 or later, assertions enabled, and Tectonic. The verifier uses only the Python standard library. Check the distributed hashes before rebuilding because a new PDF can carry a different timestamp.
+Run from the directory containing the paper with Python 3.8 or later, assertions enabled, and Tectonic. The verifier uses only the Python standard library. The build below fixes the PDF timestamp. Check the distributed hashes before rebuilding, as different toolchains can change the PDF.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-OMP_NUM_THREADS=1 python3 -Bu -W error verify.py
-OMP_NUM_THREADS=1 python3 -Bu -W error verify.py --extended
-tectonic main.tex
+OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
+OMP_NUM_THREADS=1 python3 -I -B -W error verify.py --extended
+SOURCE_DATE_EPOCH=1798502400 tectonic -X compile main.tex
 ```
 
 Both runs print one JSON report with separate results for three suites.

@@ -1026,8 +1026,11 @@ The script checks 4732 padding cases under each S convention. It compares the fi
 
 These finite tests do not implement the general algorithms or establish the transfinite induction, the universal assertions over infinite trees or the computability lower bounds.
 
+\subsection*{Formalization}
+In the totalized model of Section~\ref{sec:normal}, the companion Stage-1 Lean~4 development proves seven of the twenty numbered results. These are Lemmas~\ref{lem:projection}, \ref{lem:shift}, \ref{lem:two}, \ref{lem:stable}, \ref{lem:cuts} and~\ref{lem:envelope} and Corollary~\ref{cor:regular}. In particular, it proves both the leastness of the regular envelope and its agreement with the finite domain on every regular tree. The formal proofs of Theorem~\ref{thm:main} and twelve other numbered results remain partial, with 27 groups of open obligations.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begingroup
 \small
