@@ -3,7 +3,6 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.1.2",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -15,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For one-way alternating parity automata on full infinite binary trees, we decide whether one bound on all counter values suffices to accept every tree. The counters independently increment, idle or reset, and their number is part of the input. We decide the boundedness preorder f ≼ g and induced equivalence for two such automata. We also decide whether the threshold languages eventually stabilize on a given regular language, computing the least cutoff and a limit automaton on positive instances. These results include checked B costs and dual S sublevels.\n\nThe proof compresses refutations on arbitrary trees. For domination we retain the right counter histories until the left bound has been eliminated. For stabilization a regular language agreeing with the finite domain on regular trees suffices. If one strategy must keep B reports at most n and S reports strictly above the same n, stabilization is Σ⁰₂-complete with one counter of each kind under alternation or two of each under nondeterminism. For this joint test uniform universality is Σ⁰₁-complete for nondeterministic automata with one pair. The hard families are increasing, and the one-pair reductions use no resets and at most one report per counter per play.\n\nThe Lean 4 companion proves all twenty numbered results, including the last three on numerical codes for finite transition tables. The reductions on codes are primitive recursive and use classical choice for fixed finite enumerations, with general code extraction, the unnumbered logical variants and the independent finite tests in verify.py outside the scope of the formalization.",
+  "description": "For two one-way alternating distance–parity automata on full infinite binary trees, we decide whether for every right cap m there is a left cap n that works on the whole right sublevel. The automata use unrestricted parity and any finite number of independent, unguarded increment, idle and reset counters. On success the least left cap is computable. On failure one can compute a right sublevel with regular counterexamples to every left cap. This includes uniform boundedness. We also decide eventual constancy on a regular language, computing the least cutoff and the limit. The one-way decisions take elementary time for explicit descriptions. The results include checked B and dual S sublevels.\n\nIf the same strategy must keep B reports at most n and S reports strictly above n, nondeterministic uniform universality is Σ⁰₁-complete and stabilization without a monotonicity promise is Σ⁰₂-complete with one pair, no resets and at most one report per counter per play. On increasing families stabilization is Σ⁰₂-complete with one pair under alternation or two under nondeterminism.\n\nThe archived Lean 4 companion proves all twenty numbered statements in the totalized model with the original estimates. The last three use numerical codes of finite transition tables with primitive recursive reductions and classical choice for fixed finite enumerations. The sharper estimates, elementary complexity analysis, one-pair stabilization argument without monotonicity, other unnumbered variants, general code extraction and the independent finite checks are outside its scope.",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25757614",
@@ -34,7 +33,9 @@
     {
       "name": "Peng, Qian",
       "orcid": "0009-0009-2486-2485",
-      "type": "ContactPerson"
+      "type": "ContactPerson",
+      "email": "qianpeng@student.unimelb.edu.au"
     }
-  ]
+  ],
+  "version": "1.2.0"
 }

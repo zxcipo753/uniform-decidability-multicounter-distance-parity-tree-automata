@@ -38,14 +38,16 @@ Multi-Counter Distance--Parity Tree Automata}
 \makeatother
 \maketitle
 \begin{abstract}
-For one-way alternating parity automata on full infinite binary trees, we decide whether one bound on all counter values suffices to accept every tree. The counters independently increment, idle or reset, and their number is part of the input. We decide the boundedness preorder $f\preceq g$ and induced equivalence for two such automata. We also decide whether the threshold languages eventually stabilize on a given regular language, computing the least cutoff and a limit automaton on positive instances. These results include checked B costs and dual S sublevels.
+For two one-way alternating distance--parity automata on full infinite binary trees, we decide whether for every $m\in\N$ there is an $n\in\N$ such that $g(t)\le m$ implies $f(t)\le n$ on every tree, where $f,g$ are their respective costs. Both automata may use unrestricted parity and any finite number of independent, unguarded increment, idle and reset counters. The algorithm computes a left bound for each right bound, or finds a single right sublevel with regular counterexamples to every left bound. Taking the second cost to be zero decides whether one cap suffices on all trees. We also decide eventual constancy of the sublevels on a given regular language and compute the least cutoff and the limit language. These results include checked B costs and dual S sublevels.
 
-The proof compresses refutations on arbitrary trees. For domination we retain the right counter histories until the left bound has been eliminated. For stabilization a regular language agreeing with the finite domain on regular trees suffices. If one strategy must keep B reports at most $n$ and S reports strictly above the same $n$, stabilization is $\Sigma^0_2$-complete with one counter of each kind under alternation or two of each under nondeterminism. For this joint test uniform universality is $\Sigma^0_1$-complete for nondeterministic automata with one pair. The hard families are increasing, and the one-pair reductions use no resets and at most one report per counter per play.
+The proof compresses simultaneous refutations on an arbitrary tree. It eliminates the left cap before replacing the right strategy. For fixed automata with $k$ right counters, a right cap $m$ admits a left cap of at most $2^{O((m+1)^k\log(m+2))}$ whenever domination holds. A polynomial suffices for a nondeterministic B or alternating B-B\"uchi automaton on the right. The three one-way decision procedures run in elementary time on explicit descriptions.
+
+Requiring one strategy to keep B reports at most $n$ and S reports strictly above the same $n$ changes the decision problems. For nondeterministic automata with one counter of each kind, no resets and at most one report per counter per play, uniform universality is $\Sigma^0_1$-complete and stabilization without a monotonicity promise is $\Sigma^0_2$-complete. For increasing families, stabilization is $\Sigma^0_2$-complete with one pair under alternation or two pairs under nondeterminism.
 \end{abstract}
 
 \section{Introduction}
 
-A run can have a finite cost on every branch and still have unbounded cost on the tree. Even when every tree has a run of finite cost, these costs can have no common upper bound. We ask when one bound works on all trees, when a bound for one automaton implies a bound for another, and when all trees of finite cost already occur at a single level. In each question the run may depend on the whole tree.
+A run can have finite cost on every branch and unbounded cost on the tree. Even when every tree admits a run of finite cost, these costs can have no common upper bound. We ask when one bound works on all trees, when a bound for one automaton implies a bound for another, and when all trees of finite cost already occur at a single level. In each question the strategy may depend on the whole tree. The comparison problem allows alternation and arbitrary parity on \emph{both} sides. This removes the restrictions on the two automata in earlier comparison theorems for infinite trees.
 
 Let $T_\Sigma$ be the set of maps $\{0,1\}^*\to\Sigma$ for a finite alphabet $\Sigma$. A one-way alternating automaton plays down the tree. At each step Runner chooses a disjunct of the transition formula in disjunctive normal form. Defender chooses a conjunct in that disjunct. The selected occurrence gives a child, a new state, a priority and an operation on each counter. The counters start at zero. Write $\cost(\pi)$ for the supremum of their values along a play $\pi$ and $\Even(\pi)$ for the assertion that its largest infinitely recurring priority is even.
 
@@ -77,17 +79,19 @@ Let $f(t)$ be the least winning cap, with empty minimum $\infty$. In the \emph{b
  \forall m\in\N\ \exists n\in\N\ \forall t\in T_\Sigma\
        \bigl(g(t)\le m\ \Longrightarrow\ f(t)\le n\bigr).
 \end{equation}
-This says that $f$ is bounded on each set on which $g$ is bounded. Indeed those sets are precisely the subsets of sublevels of $g$ at finite caps. Uniform universality is the case $g=0$. Theorem~\ref{thm:compare} decides~\eqref{eq:preorder} and mutual domination for unrestricted parity on both sides. It answers the question about cost-PATA on slide~14 of L\"oding~\cite{Slides} for the B and dual S presentations of Section~\ref{sec:variants}. We obtain a computable left bound for each right bound on positive instances. On failure we find a right sublevel with regular counterexamples to every proposed left bound.
+This says that $f$ is bounded on each set on which $g$ is bounded. Indeed those sets are precisely the subsets of sublevels of $g$ at finite caps. Uniform universality is the case $g=0$. Theorem~\ref{thm:compare} decides~\eqref{eq:preorder} and mutual domination for unrestricted parity on both sides. It answers the question about cost-PATA on slide~14 of L\"oding~\cite{Slides} for the B and dual S presentations of Section~\ref{sec:variants}. On success the least left bound at each $m$ is computable. For fixed automata with $k_B$ right counters it grows at most as $2^{O((m+1)^{k_B}\log(m+2))}$, by Section~\ref{sec:correction}. On failure we find a right sublevel with regular counterexamples to every proposed left bound.
 
-Colcombet and L\"oding~\cite[Theorem~13]{CL10} decide comparison on finite trees. For weak and quasi-weak results on infinite trees see~\cite{BCKPV,KV,VB11}. Vanden Boom~\cite[Theorem~4.32]{VB12} compares nondeterministic S-parity on the left with nondeterministic B-parity on the right. See also Colcombet~\cite[Corollary~8.11]{HDR} for S/B Muller automata. Dualizing an alternating left input can retain alternation. Colcombet, Kuperberg, L\"oding and Vanden Boom~\cite[Theorem~7]{CKLV} allow counter-free parity or B-co-B\"uchi on the left, and counter-free parity, B-B\"uchi or nondeterministic B-parity on the right. Even setting $g=0$ leaves the unrestricted alternating left input to be handled.
+Colcombet and L\"oding~\cite[Theorem~13]{CL10} decide comparison on finite trees. For weak and quasi-weak results on infinite trees see~\cite{BCKPV,KV,VB11}. Vanden Boom~\cite[Theorem~4.32]{VB12} compares nondeterministic S-parity on the left with nondeterministic B-parity on the right. See also Colcombet~\cite[Corollary~8.11]{HDR} for S/B Muller automata. Duality exchanges the players, so an alternating left input may still require several obligations in one direction. Colcombet, Kuperberg, L\"oding and Vanden Boom~\cite[Theorem~7]{CKLV} allow counter-free parity or B-co-B\"uchi on the left, and counter-free parity, B-B\"uchi or nondeterministic B-parity on the right. Even setting $g=0$ leaves the unrestricted alternating left input to be handled. The boundedness and strong unboundedness conditions of Boja\'nczyk and Colcombet~\cite{BC} concern sequences of gaps on words. Here the same cap must work across branches and across a whole sublevel of trees.
+
+Benedikt, ten Cate, Colcombet and Vanden Boom~\cite[Theorems~3 and~12]{BTCV} give an elementary time bound for the nondeterministic S/B comparison and study boundedness for a two-way distance model with a single counter that never resets. Their arbitrary-priority bound for that model invokes the infinite-word duality result discussed there as unpublished. Section~\ref{sec:size} gives a direct elementary bound for the one-way algorithms here, including alternating inputs on both sides with independent resets.
 
 Numerical inequality and equality are undecidable already for finite-word distance automata by Krob's result as stated in~\cite[Theorem~1]{CD}. To transfer this obstruction, encode a finite word followed by a delimiter on the leftmost branch. Use fixed-length blocks large enough to implement each finite transition weight by unit increments and idles, including separate blocks for initial and final weights. Choose the transition at the block start and validate the block in finite control. Require a valid accepting end at the delimiter, with odd waiting priority and even idle continuation. Other branches accept idly. Both machines give infinity to invalid encodings, including missing delimiters, and their exact minimum weights to valid ones. The constant costs 1 and 2 illustrate the distinction. They are equivalent under~\eqref{eq:preorder}.
 
 \paragraph{Eventual constancy.}
-Stabilization means boundedness on the union of the levels, the \emph{finite domain}. Theorem~\ref{thm:stabilize} computes the least cutoff and a limit automaton whenever stabilization holds, also under a regular restriction. A closely related weighted limitedness theorem of Colcombet and L\"oding is reported by Blumensath, Otto and Weyer~\cite[Definition~7.1 and Theorems~7.2--7.3]{BOW}. There a branch accumulates a single nonnegative weight and the bound must cover the entire ordinary accepted language. A forced even loop of weight one accepts every tree qualitatively with infinite cost. It fails that test, whereas all its finite levels are empty and stabilize at zero.
+Stabilization means boundedness on the union of the levels, the \emph{finite domain}. Theorem~\ref{thm:stabilize} computes the least cutoff and a limit automaton whenever stabilization holds, also under a regular restriction. A related weighted limitedness result of Colcombet and L\"oding for arbitrary trees, described there as announced, is reported by Blumensath, Otto and Weyer~\cite[Definition~7.1 and Theorems~7.2--7.3]{BOW}. There a branch accumulates a single nonnegative weight and the bound must cover the entire ordinary accepted language. A forced even loop of weight one accepts every tree qualitatively with infinite cost. It fails that test, whereas all its finite levels are empty and stabilize at zero.
 
 \paragraph{One strategy with opposite requirements.}
-When the same strategy must force small B reports and large S reports at one threshold, we obtain arithmetical completeness results even for increasing families (Theorems~\ref{thm:onealt}, \ref{thm:onepair} and~\ref{thm:twopair}). The key operation is to add a common amount to two unary counts before comparing both with the threshold. This can detect a false computation step. Section~\ref{sec:mixed} explains why correction equivalence for BS-automata does not preserve this test.
+When the same strategy must force small B reports and large S reports at one threshold, Theorems~\ref{thm:onealt}, \ref{thm:onepair} and~\ref{thm:twopair} give hardness results even for increasing families. The key operation is to add a common amount to two unary counts before comparing both with the threshold. This can detect a false computation step. Without the monotonicity promise, the same error test lets a nondeterministic one-pair machine omit a genuine event prefix at exactly one level. This gives $\Sigma^0_2$-completeness for stabilization even though each individual tree belongs to all but at most one level. Section~\ref{sec:mixed} explains why correction equivalence for BS-automata does not preserve this test.
 
 \subsection{How the bounds are removed}
 
@@ -102,9 +106,9 @@ Only the number of copies is uniform. The replies may vary with the node, the tr
 
 We adapt the adjacent indices and ordinal regions of our parity-index work~\cite[Sections~4--5]{PW}. In those monitors a voluntary tick repeats a symbol and the restart priority dominates the body. For independent counters a compulsory increment can interrupt an inner simulation, and a reset can close an interval with any priority maximum. Sections~\ref{sec:normal}--\ref{sec:even} order the counters, prove a projection estimate and remove one reset mark at a time while lower resets can continue. This yields simultaneous entries even at nested starting nodes.
 
-Section~\ref{sec:arena} has one player announce a tree and its reply tables, and the other choose a branch. A word automaton privately tests whether the completed branch supports a successful play. The decision part of this word game specializes Colcombet's finite domination games~\cite[Proposition~7.42]{HDR}. We reproduce the summary and extraction argument of~\cite[Sections~6--7]{PW}, giving a direct proof for stable products by colouring cuts of the original list. Sections~\ref{sec:products}--\ref{sec:decision} include the conditional form needed for comparison. The proofs use no index theorem.
+Section~\ref{sec:arena} has one player announce a tree and its reply tables, and the other choose a branch. A word automaton privately tests whether the completed branch supports a successful play. The decision part of this word game specializes Colcombet's finite domination games~\cite[Proposition~7.42]{HDR}. We reproduce the summary and extraction argument of~\cite[Sections~6--7]{PW}, replacing its use of factorization forests for stable products by a direct colouring of cuts of the original list. Sections~\ref{sec:products}--\ref{sec:decision} include the conditional form needed for comparison. The proofs use no index theorem.
 
-For domination we first retain all right histories distinguished by a capped vector. After eliminating the left cap we can replace the right offers on a tree of public histories. For stabilization it suffices to recognize the finite domain correctly on regular trees. Section~\ref{sec:stabilization} proves why this weaker requirement suffices there. It plays no role in~\eqref{eq:refute}.
+For domination we keep a distinct right history for each capped vector until the left cap is gone. The resulting game still has a right cap. A fair continuation of every public prefix forces that cap to hold even along unfair outcomes. We can then use a finite parity monitor to replace the right strategy. The monitor needs one round of delay because routing decisions precede the public events of the round. For stabilization the simpler argument in Section~\ref{sec:stabilization} suffices. The finite domain agrees on regular trees with an effectively regular language, and every failed inclusion between regular languages has a regular witness.
 
 \section{Ordering the counters}\label{sec:normal}
 
@@ -343,7 +347,7 @@ The $Z$ test keeps the continuing copy in $Z$ and transfers to $S$ elsewhere, ju
 
 \subsection{Boundaries and infinite plays}
 
-Respect an original terminal first. On a continuing edge check the old component's guarantee before changing any parameter. Each inequality above implies the required $r_{L_w}<\alpha$ or, on a reset, $r_0<\alpha$. This proves the exit guarantee on leaving $D$, also for an edge out of a truncated smaller domain. At a new activation every surviving arrival in $D$ can enter the new $P$ by the definition of its maximum, even with partially spent inner counters.
+Respect an original terminal first. On a continuing edge check the old component's guarantee before changing any parameter. Each inequality above implies the required $r_{L_w}<\alpha$ or, on a reset, $r_0<\alpha$. This proves the exit guarantee on leaving $D$, also for an edge out of a truncated smaller domain. At a new activation every surviving arrival in $D$ can enter the new $P$ by the definition of its maximum, even with partially spent inner counters. In particular a continuing domain test refers to the old region on the source side. The edge returns control before the new region is entered. No lookup requires a copy of the old component at the destination outside its domain.
 
 Consider a boundary with $|Z|=w$. Here $r_H>\beta_{\mathrm{old}}$ at every position of $D(v)$. No arrival from $P$ or $E_Y$ can reach this bundle in $D$. Nor can a reset from $S$. These exclusions use the \emph{old} parameter even when there is immediate reactivation. If waiting follows, the only possible survivors are
 \begin{itemize}
@@ -362,12 +366,11 @@ Thus an entire suffix follows a single component. Its simulated history extends 
 
 \subsection{Width and effective parameters}\label{sec:parameters}
 
-At one node reserve disjoint ranges of copies for at most two smaller graphs and three segments. Regions separated in the tree reuse these ranges. An edge specifies its target range and local copy at the child, so no ordinal or region history must be stored. A sufficient width per position is
+At one node there are at most two smaller graphs and at most three segment types. Reserving disjoint ranges gives the sufficient per-position width
 \[
- k_0=0,\qquad k_w=2k_{w-1}+3K',\qquad
- k_w=3(2^w-1)K'.
+ k_0=0,\qquad k_w=2k_{w-1}+3K'=3(2^w-1)K'.
 \]
-Take $D$ to be the whole arena and $\alpha$ strictly above all ordinal ranks in it, which form a set. This proves the even-mark step.
+The regions are fixed before any play. Each edge records its target range and local copy at the child, so no ordinal or region history is needed. Take $D$ to be the whole arena and $\alpha$ strictly above all ordinal ranks in it, which form a set. This proves the even-mark step.
 
 For clarity, the following recurrences gather the bounds of Theorem~\ref{thm:width}. Take $K_0(W,d)=1$ and $F_0(W,d,n)=n$. For $h>0$ set $V=(d+1)W$ and
 \begin{align*}
@@ -391,6 +394,18 @@ For $k=0$ use $K=1$ and $H(n)=n$.
 \begin{proof}
 Enumerate the finite control types at ordinary and subdivision nodes to obtain $W$. If $D_{H(n)}(t)$ fails, Lemma~\ref{lem:projection} and determinacy give Defender a win in the enlarged game at $F_k(W,d,n)$. Use Theorem~\ref{thm:width} at $n$, restrict to offers without ticks and compose each chain of forced replies. Store the ordinary type and copy in the $K$ available slots for the original state. Fill unused cells syntactically. Every original path of cost at most $n$ stays legal in the enlarged graph by the no-tick inequality. Its parity is unchanged by subdivision, so it cannot be accepting. The counter-free case follows by positional determinacy.
 \end{proof}
+
+\paragraph{Reusing copies.}
+There is a smaller implementation of the same tables. Width is charged separately at each \emph{position}. In an active region $Y$ and $Z$ are disjoint at each node. Restrict the smaller graphs to their domains, returning control on the first edge out. Thus at an individual position only one smaller graph needs copies. Its identity is determined by that position, independently of the incoming history. Both $P$ and $S$ can still be needed there. In waiting there is just one smaller graph and one segment. At a boundary the incoming cell already specifies the routed target in the new ranges. Consequently the even step admits
+\[
+ \widehat k_0=0,\qquad
+ \widehat k_w=\widehat k_{w-1}+2K'=2wK'.
+\]
+The odd step reuses the smaller graph unchanged. In the recurrences above one can therefore apply
+\[
+          (A,B)\longmapsto (2VA,\,3V(B+1))
+\]
+only for the even marks, leaving the pair unchanged for each odd mark. With all marks available this takes $\lfloor d/2\rfloor+1$ applications per level. The factors for the two adjacent indices and for the register are unchanged. At an original node each fixed original state has at most $k!$ possible orders and no pending operation. Thus the outer factor $W$ in the copy count of~\eqref{eq:HK} can also be replaced by $\min\{W,k!\}$. We retain the larger bounds in the numbered statements.
 
 \section{A finite game that keeps the tree fixed}\label{sec:arena}
 
@@ -458,7 +473,7 @@ Suppose $r$ consecutive nonempty blocks all have the same idempotent summary $f$
 \begin{proof}
 For the first assertion, two of the $r-1$ interior boundaries of a cheap path agree in state and full counter vector. Between them an increment without reset would change that coordinate, so the loop is good. The prefix, loop and suffix are all nonempty products of blocks. Their profiles belong to $f$ by coverage and idempotence. They witness the required entry in $f^\#$.
 
-For the second, take a witness $a d b$ with $d\in D_f$. Realize it by $a$ on the first block, $b$ on the last and the same good loop profile $d$ on each intervening block. The concrete paths may differ. In a coordinate idle in $d$ only the end blocks contribute increments. Otherwise every intervening block contains a reset, so a reset-free stretch takes increments from at most two adjacent blocks. In particular $3c$ suffices. The endpoints and all joined labels, including the maximum priority, are exact.
+For the second, take a witness $a d b$ with $d\in D_f$. Realize it by $a$ on the first block, $b$ on the last and the same good loop profile $d$ on each intervening block. The concrete paths may differ. In a coordinate idle in $d$ only the end blocks contribute increments. Otherwise every intervening block contains a reset, so a reset-free stretch takes increments from at most two adjacent blocks. This gives $2c$, and hence the stated $3c$. The endpoints and all joined labels, including the maximum priority, are exact.
 \end{proof}
 
 \subsection{Ideal classes}
@@ -484,7 +499,7 @@ Call a class stable if all its idempotents are stable, including the vacuous cas
 
 \subsection{Long products in a stable class}
 
-A string of cheap blocks can in general accumulate arbitrarily high cost. For products that stay within one stable class we need a bound independent of the number of blocks. The following argument uses only the cuts of the given list.
+A string of cheap blocks can in general accumulate arbitrarily high cost. For products that stay within one stable class we need a bound independent of the number of blocks. The argument below uses only the cuts of the given list. The count reflects the same principal-ideal structure as the Ramsey splits in Colcombet~\cite[author's text, Lemmas~3.2--3.3]{FFT}.
 
 \begin{lemma}[Cuts]\label{lem:cuts}
 Suppose all members of a list and its product lie in the same class. Colour each internal cut by the pair $(p,q)$ of products to its left and right.
@@ -500,7 +515,17 @@ For an intervening product $u$ we have $pu=p$ and $uq=q$. Thus ${\mathcal M}p\su
 \]
 This proves the first assertion.
 
-For a factor with $d'$ distinct original colours on its internal cuts, prove the bound $5^{d'}c$ by induction. The colours always refer to the \emph{original list}. With no internal cuts the factor has one member. Otherwise choose one colour and split at all of its internal occurrences. Each piece has fewer internal colours. The two outside pieces cost at most one induction bound apiece. The middle pieces, if present, have a common idempotent product by the first assertion. With one or two such pieces use addition. With at least three use Lemma~\ref{lem:two} and stability to realize their unchanged product with at most three induction bounds. This gives the factor five. There are at most $|\mathcal M|^2$ colours.
+For a factor with $d'$ distinct original colours on its internal cuts, we prove the stronger bound $4^{d'}c$ by induction. The colours always refer to the \emph{original list}. With no internal cuts the factor has one member. Otherwise choose one colour and split at all of its internal occurrences. Each piece has fewer internal colours. The two outside pieces cost at most one induction bound apiece. The middle pieces, if present, have a common idempotent product by the first assertion. With one or two such pieces use addition. With at least three use the $2c$ estimate in the proof of Lemma~\ref{lem:two} and stability. In either case the middle costs at most two induction bounds, proving the factor of four.
+
+In fact there are at most $|J|$ colours, where $J$ is the given class. Put $t=pq$ for the whole product. Any $x,y\in J$ have equally large principal right ideals, since $x=ayb$ gives $x\mathcal M\subseteq ay\mathcal M$ and the reverse comparison holds as well. Likewise for left ideals. Thus $p\mathcal M=t\mathcal M$ and $\mathcal M q=\mathcal M t$ by inclusion.
+
+For each possible right ideal $I=q\mathcal M$ fix $a_I$ with $I=a_I t\mathcal M$. Such a multiplier exists by writing $q=a_I t b$ and comparing sizes. Left multiplication by $a_I$ maps $t\mathcal M$ bijectively onto $I$. Encode $(p,q)$ by $a_I p$. Its right ideal is $I$, so it belongs to $J$ and recovers $I$, then $p$ by injectivity. Finally if $q'=qb'$ gives the same $p$ and $pq'=t$, then $tb'=t$. Writing $q=ct$ gives $q'=q$. This injection proves $d'\le |J|$, hence $4^{d'}\le 5^{|\mathcal M|^2}$.
+
+For the numerical estimate below we can count just
+\[
+                  d(J)=|\{x\in J:x^2\in J\}|.
+\]
+Indeed for the code $x=a_Ip$ we have $\mathcal M x=\mathcal M p$ by inclusion and equal sizes, and $x\mathcal M=q\mathcal M$. Thus $p=ux$ and $q=xv$ for some $u,v$. Now $t=ux^2v$ puts $x^2$ between $t$ and $x$ in the ideal order, so $x^2\in J$. Hence $d'\le d(J)$.
 \end{proof}
 
 \section{Eliminating the common bound}\label{sec:word}
@@ -538,7 +563,7 @@ Assume~\eqref{eq:word} holds at $n$. Play the given strategy on original moves. 
 \[
  R=s(n+1)^\ell+2
 \]
-equal idempotent factors, using that shortening in the latter case. Such a strategy can consult the history to choose an allowed finite output. A list remaining in its class cannot grow indefinitely. With $|\mathcal M|^2 R+1$ internal cuts, some colour occurs at least $R+1$ times. Consecutive occurrences delimit $R$ adjacent factors of the same idempotent product by Lemma~\ref{lem:cuts}. This proves $\Fair$. By Lemma~\ref{lem:two} every summary covers $n$ on its block, including after any number of shortenings.
+equal idempotent factors, using that shortening in the latter case. Such a strategy can consult the history to choose an allowed finite output. A list remaining in its class cannot grow indefinitely. With $d(J)R+1$ internal cuts in a list staying in class $J$, some colour occurs at least $R+1$ times. Consecutive occurrences delimit $R$ adjacent factors of the same idempotent product by Lemma~\ref{lem:cuts}. This proves $\Fair$. By Lemma~\ref{lem:two} every summary covers $n$ on its block, including after any number of shortenings.
 
 Fix an outcome. Take the last stage receiving infinitely many arrivals, which exists since the first receives every letter. It emits only finitely often, so is stable by $\Fair$. Take the cut just after its last emission, or the initial cut if there is none. In the promised cheap accepting run some state and complete vector recur infinitely often at the subsequent block boundaries. Choose one occurrence after the last priority greater than the largest recurring one. Choose further recurrences far enough apart for each group to contain this largest recurring priority. The resulting loops are good by equality of the vectors, and their maxima are even. Coverage gives the required initial path and all the group entries. Thus $\Cut$ holds. No summary choice required foreknowledge of the run.
 
@@ -563,6 +588,11 @@ At a cut witnessing $\Cut$, the prefix is realizable at $p c_p$. The initial par
 suffices on every outcome. Each group realizes its indicated even maximum. Since the groups are finite, the largest recurring group maximum is the largest recurring path priority. The concatenated path accepts.
 
 Player $P$ can simulate the summary choices internally. Every opposing play against the projected strategy lifts to a play against the fixed auxiliary strategy. The constructed path may be chosen separately on each such outcome. This proves Theorem~\ref{thm:word}.
+
+\paragraph{A smaller numerical bound.}
+For a stage of class $J_i$ put $a_i=4^{d(J_i)}$ if stable and $a_i=Q_0-1$ otherwise. Set $b_0=1$ and $b_i=(a_i+1)b_{i-1}$. Every retained factor at stage $i$ costs at most $b_i-b_{i-1}$ to realize, and every emission costs at most $b_i$. Indeed, at an unstable stage count the round boundary \emph{after} the last retained arrival as well as the boundaries just before those arrivals. A repetition would again violate $\Fair$, so there are at most $Q_0-1$ retained blocks and at most $Q_0$ including a clearing arrival. A shortened output is a subset of the ordinary product since $f^\#\subseteq f=f^r$. Addition over all its actual blocks therefore suffices. At a stable stage apply the sharper factor estimate in the proof of Lemma~\ref{lem:cuts} and allow one more block on emission.
+
+At a witnessing cut for stage $j$ only stages above $j$ in numerical index can be pending. Their bounds telescope. Including the initial part at $j$, the extended prefix costs at most $b_p-b_{j-1}$, and each later group costs at most $b_j-b_{j-1}$. The two-end-block argument now gives $2(b_p-1)$ as a common cap. In particular $a_i=1$ for a class without idempotents. If $x,x^2$ lie in the same class, then $x\mathcal M=x^2\mathcal M$, so all positive powers have this same right ideal and some positive power is idempotent by eventual periodicity. The same calculation works with $Q_*$, the number of all round-boundary vertices in the deterministic product, in place of $Q_0$.
 
 \begin{samepage}
 \begin{corollary}[Conditional word test]\label{cor:conditional}
@@ -596,7 +626,7 @@ Let $Q_*$ count all round-boundary vertices of the deterministic parity product 
 \[
  n_*=2(p+1)\Bigl(\max\{3(Q_*+1),5^{|\mathcal M|^2}+1\}\Bigr)^p .
 \]
-This follows by monotonicity of the displayed recurrences and of $D_n$. The formula bounds a witness without inspecting an input tree.
+This follows by monotonicity of the displayed recurrences and of $D_n$. The formula bounds a witness without inspecting an input tree. Alternatively replace $n_*$ by $2(b_p-1)$ from Section~\ref{sec:extract} with $Q_*$ in place of $Q_0$. Once an upper bound is known, fixed-cap universality and binary search also give the least one.
 
 \begin{corollary}[Regular counterexamples at each cap]\label{cor:regular}
 If~\eqref{eq:main} fails, then for every $b$ one can compute a regular tree $t_b$ failing $D_b(t_b)$.
@@ -621,11 +651,11 @@ Given a winning checked strategy, stop accounting at the first increment that wo
 
 For the S convention give a play value zero on parity failure and otherwise the infimum of the checked values, with empty infimum $\infty$. Let $S(t)$ be the supremum over Runner strategies of the infimum over compatible plays. We decide the uniform \emph{upper} bound $\exists n\,\forall t\,S(t)\le n$.
 
-At fixed $n\in\N$, discreteness gives $S(t)>n$ exactly when Runner can force even parity and all checks greater than $n$. This game is determined by storing the vector saturated at $n+1$ and using a losing sink for a failed check. Its complement is a strategy for Defender forcing on each play odd parity or a check at most $n$.
+At fixed $n\in\N$, discreteness gives $S(t)>n$ exactly when Runner can force even parity and all checks greater than $n$. This game is determined by storing the vector saturated at $n+1$ and using a losing sink for a failed check. Its complement is a strategy for Defender forcing on each play odd parity or a check at most $n$. We take the dual after replacing Boolean constants by sinks. In particular immediate success for the original Runner with no reports has S value $\infty$.
 
 Exchange the players and flip parity by adding one to the priorities. Use the accounting rule above, with the following change. A check while accounting may lead to an accepting idle sink, and a check while stopped is ignored. The new Runner can stop at the first excess increment, so every cheap check is then available as a witness. A path without a cheap check must win by flipped parity. Conversely an accepting sink reached within cap $n$ certifies an accurate checked value at most $n$. On paths avoiding that sink the flipped parity must hold. A strategy projected back to the dual game may continue arbitrarily after the witness. This proves equivalence at every threshold, including zero.
 
-For both constructions put any extra choices after the selected occurrence on unary subdivisions. Take a common finite chain length, padding shorter instructions with idle steps of priority zero. Exchange disjunction and conjunction under duality and distribute to get ordinary offers and replies. The finite announcement arena uses a fixed round type at each unary depth, with the direction forced and no freely chosen input letter. Only the original binary nodes carry input choices. The width proof applies to these trees and the direction history still specifies one input. No saturation or numerical comparison is a transition of either constructed automaton.
+For both constructions put any extra choices after the selected occurrence on unary subdivisions. Take a common finite chain length, padding shorter instructions with idle steps of priority zero. Exchange disjunction and conjunction under duality and distribute to get ordinary offers and replies. The finite announcement arena uses a fixed round type at each unary depth, with the direction forced and no freely chosen input letter. Only the original binary nodes carry input choices. The width proof applies to these trees and the direction history still specifies one input. No saturation or numerical comparison is a transition of either constructed automaton. Whenever a counter-free output automaton on the original alphabet is needed, eliminate the forced levels by substituting the finite transition formulas down to the next binary node, carrying the maximum priority through each chain.
 
 \subsection{Domination with alternation on both sides}\label{sec:comparison}
 
@@ -721,9 +751,9 @@ Fix a finite-memory Builder win. Let $Q$ count reachable round-start configurati
 \end{equation}
 Every infinite path from the start is a possible outcome with a consistent trace, including paths obtained by repeating a cycle.
 
-Apply the finite-game Streett argument of~\cite[extended text, Appendix~I.F]{BCKPV}. For coordinate $j$ delete edges resetting $j$ from this reachable graph. A remaining cycle containing an increment could be reached in the original graph and repeated forever, contradicting~\eqref{eq:streett} regardless of fairness. Thus on any reset-free interval the source vertices of its increments are distinct. The bound $M$ covers every coordinate, including initial and unfinished intervals. Here finiteness of the strategy graph is essential.
+Apply the finite-game Streett argument of~\cite[extended text, Appendix~I.F]{BCKPV}. For coordinate $j$ delete edges resetting $j$ from this reachable graph. A remaining cycle containing an increment could be reached in the original graph and repeated forever, contradicting~\eqref{eq:streett} regardless of fairness. Thus on any reset-free interval the source vertices of its increments are distinct. Even the final vertex of the interval differs from every increment source, for otherwise the intervening closed walk could be repeated. Hence $M-1$ suffices, including on initial and unfinished intervals. More precisely, in each reset-deleted graph contract strongly connected components. Internal edges have weight zero when increments have weight one and idles weight zero. The longest path weight in the resulting acyclic graph, allowing every starting component, is the exact maximum for that coordinate on this strategy. Each such path can be connected inside components and reached by a prefix in the original graph. Here finiteness of the strategy graph is essential.
 
-Take $m=M$ and $L=\max\{h',(m+1)^{k_B}\}$. Fill extra cells syntactically and simulate the old strategy ignoring those cells. No trace from copy 1 leaves the original copies, and each possible reaction was legal before. On fair outcomes all traces are even, cost at most $m$, and $\Cut$ fails. This is the required win.
+Take $m$ to be the maximum of these weights over the coordinates, or zero if there are none, and set $L=\max\{h',(m+1)^{k_B}\}$. Fill extra cells syntactically and simulate the old strategy ignoring those cells. No trace from copy 1 leaves the original copies, and each possible reaction was legal before. On fair outcomes all traces are even, cost at most $m$, and $\Cut$ fails. This is the required win.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:compare}]
@@ -732,10 +762,54 @@ Now quantify over $m$ in~\eqref{eq:fixedright}. By Lemma~\ref{lem:right} Builder
            \exists m\ \forall n\ \exists t\quad
              [g(t)\le m\ \land\ f(t)>n].
 \]
-Return the bound~\eqref{eq:rightcap} in this case. Counting all round starts in the deterministic parity product in place of $Q$ also gives an a priori cutoff, since failure persists at larger right caps. For any proposed $n$ the base game for $J_n^{m,L}$ is lost by Inspector by~\eqref{eq:sandwich} and failure of $D_{H(n)}^m$. Unfold a finite-memory Builder win in that game along directions. This yields a regular tree in the right sublevel. A left win at $n$ there would give a successful word path against the displayed replies, a contradiction.
+In this case the preceding proof supplies a right cap at most $M-1$ with $M$ as in~\eqref{eq:rightcap}. Counting all round starts in the deterministic parity product in place of $Q$ also gives an a priori cutoff. Failure persists at larger right caps. Thus one can even return the least such $m$ by binary search, testing~\eqref{eq:fixedright} at each candidate with $L=(m+1)^{k_B}$. For any proposed $n$ the base game for $J_n^{m,L}$ is lost by Inspector by~\eqref{eq:sandwich} and failure of $D_{H(n)}^m$. Unfold a finite-memory Builder win in that game along directions. This yields a regular tree in the right sublevel. A left win at $n$ there would give a successful word path against the displayed replies, a contradiction.
 
-Otherwise, given $m$ set $L=(m+1)^{k_B}$. Inspector wins the complement in~\eqref{eq:fixedright}. Extract $b$ by Corollary~\ref{cor:conditional} and return $H(b)$ by~\eqref{eq:sandwich}. Taking the maximum of the answers through $m$ gives a nondecreasing correction if desired. Test both directions, preparing the new right role afresh, for equivalence.
+Otherwise, given $m$ set $L=(m+1)^{k_B}$. Inspector wins the complement in~\eqref{eq:fixedright}. Extract $b$ by Corollary~\ref{cor:conditional} and return $H(b)$ by~\eqref{eq:sandwich}. If $a(i)$ denotes the answer at $i$, a nondecreasing correction majorizing the identity is $\max\{m,\max_{i\le m}a(i)\}$. Test both directions, preparing the new right role afresh, for equivalence.
 \end{proof}
+
+\subsection{How large a correction is needed?}\label{sec:correction}
+
+Colcombet~\cite[Section~11.5, pp.~189--190]{HDR} distinguishes domination from comparison up to polynomial loss and singles out the tree case. For distance automata on finite words, domination even implies an affine bound~\cite[Theorems~2--3]{CD}. Resets already allow higher degrees on a single branch, as we shall see.
+
+Fix $A,B$ with $f\preceq g$, with $k_A$ left and $k_B$ right counters. Write $\Delta(m)$ for the least $n$ with $D_n^m$, taking zero for an empty right sublevel. Fixed-cap language inclusion and the bound just proved compute $\Delta(m)$ by binary search. It is nondecreasing, but may be smaller than $m$. A correction in the convention of~\cite[Section~2.1]{VB12} is $\max\{m,\Delta(m)\}$. We show that
+\begin{equation}\label{eq:growth}
+             \Delta(m)\le 2^{O((m+1)^{k_B}\log(m+2))},
+\end{equation}
+where the constant is effective and may depend on both automata. With no right counters $\Delta$ is constant. The checked and dual translations add finite control but preserve the number of coordinates.
+
+For this estimate alone, index each right offer by the right state and the \emph{actual} vector in $\{0,\ldots,m\}^{k_B}$. Omit successor copies. The private trace test updates the vector itself and enters an absorbing violation state at the first overflow. It never indexes a cell by an overflowing vector. The first implication of~\eqref{eq:sandwich} still holds since successful tables describe a strategy. For the second, positional offers in the capped product give exactly these tables. As before, the menu of left summary choices is independent of the right table.
+
+By Corollary~\ref{cor:conditional}, Inspector wins with objective
+$\Fair\land(\neg T_m\lor\Cut)$. A nondeterministic B\"uchi automaton for this objective needs only $s_m=O((m+1)^{k_B})$ states. For $\neg T_m$ it guesses a single matching trace, accepting on overflow or odd parity. Padding permits the trace to continue. All priority guesses and the tests for $\Fair,\Cut$ use fixed control. For intersection a bit alternates between waiting for the two B\"uchi visits. The table alphabet can be large, but the automaton reads one completed round at a time.
+
+The ordered trees of Appendix~\ref{app:games} for this test have $2^{O(s_m\log(s_m+1))}$ possibilities. Encode the ordered shape and names by parent and sibling links, and for each automaton state record the deepest node containing it, or absence. Sibling disjointness recovers all labels. To convert the acceptance condition to parity, apply the permutation construction there to the $O(s_m)$ \emph{events} of deletion and green marking, together with a dummy event. Emit the dummy and the events of each step in a fixed order, then take the maximum priority of this nonempty block. Infinite occurrence is preserved. This adds at most another $2^{O(s_m\log(s_m+1))}$ factor.
+
+In the positional product only fixed public control and the deterministic monitor need be stored \emph{between} rounds. Neither the announcement nor a guessed trace survives in the public position. Thus $Q_0\le 2^{O(s_m\log(s_m+1))}$. Equations~\eqref{eq:ci}--\eqref{eq:number} are polynomial in $Q_0$ for fixed left data. So is the final conversion from that bound by $H$, since each recurrence for $F$ is affine in the cap. This proves~\eqref{eq:growth}. It bounds a numerical witness. It does not estimate the time to read a full table or assert a matching lower bound.
+
+\paragraph{A polynomial correction for a nondeterministic right side.}
+Suppose the right all-values B automaton is nondeterministic. For this fixed-$m$ construction omit the extra padding replies. Each offer already has exactly one reply in each direction, so every branch has a unique right trace. A deterministic monitor needs just the right state, vector and a permanent overflow flag, emitting its priority on each round. Combine the fixed public tests and the right priorities and flag by a fixed parity monitor. Thus $Q_0=O((m+1)^{k_B})$. Let $u$ be the number of unstable classes of the fixed left monoid. Only these classes contribute factors depending on $Q_0$ in the smaller bound of Section~\ref{sec:extract}. Since $H$ has degree $k_A$ for $k_A>0$, this gives
+\[
+              \Delta(m)=O\bigl((m+1)^{k_A k_B u}\bigr).
+\]
+For $k_A=0$ a finite left cost is zero. The same argument works for a nondeterministic checked B automaton on the right, since the extra accounting choices are Runner's and the subdivisions have a single direction.
+
+There is no degree independent of the automata. We generalize the two-letter example of~\cite[Example~2.1]{VB12}. For each $r\ge1$ read only the leftmost branch up to its first delimiter. On $a_i$, $1\le i\le r$, the right machine increments coordinate $i$ and resets all coordinates with larger indices. Earlier coordinates idle. The left machine counts letters with one counter. Both machines reject an endless wait and accept idly after the delimiter or on leaving the branch. A right cap $m$ permits at most $(m+1)^r-1$ letters before the delimiter, since the vector increases strictly in lexicographic order. Counting in base $m+1$ realizes every step up to the all-$m$ vector. Thus $\Delta(m)=(m+1)^r-1$ even for two deterministic machines.
+
+\paragraph{A sufficient condition on an alternating right side.}
+The polynomial conclusion extends whenever a fixed number $L$ of right copies suffices with polynomial loss. Suppose that on every tree with $g(t)\le m$ the right player can win using $L$ copies per node and state at cap $P(m)$ for a fixed nonnegative integer-valued polynomial $P$. Here $L\ge1$ and $P$ are uniform over $m$ and trees. Use the fixed-copy table game of Section~\ref{sec:comparison} with this $L$, dropping the earlier size restriction. The table may vary with the node, the tree and $m$. Within a cell, all histories have the same offer and the same route for each occurrence, whether or not their vectors agree. Include the padding replies, which require only an idle sink. The arguments for~\eqref{eq:sandwich} now give
+\[
+              D_n^{P(m)}\ \Longrightarrow\ J_n^{P(m),L}\
+                    \Longrightarrow\ D_{H(n)}^m .
+\]
+The first implication uses any successful right table. The second uses the assumed representation only on trees of right cost at most $m$.
+
+In the guard, store reachability and the maximum of each coordinate separately for every right state and copy. Apply each matching occurrence to these maxima, take maxima at its target and keep any overflow permanently. This is exact because each update acts monotonically on its own coordinate and occurrences are available independently of the vector. Padding extends every finite trace. The maxima can come from different traces. For instance the two histories in the three-counter example give the joint vector $(1,1,0)$, which neither attains. This is why we have switched back from the vector-indexed offers used in~\eqref{eq:growth}. With $L$ fixed, universal trace parity has a fixed deterministic monitor. With $N=|Q_B|L$ after preparation this gives $Q_0=O((P(m)+1)^{k_B N})$. Domination supplies the first implication's premise for some $n$. Extraction followed by the second implication gives $\Delta(m)=O((P(m)+1)^{k_A k_B N u})$.
+
+Here are two instances. For the reset-free case compare~\cite[Theorem~4.9(a)]{VB12}. For a reset-free all-values B automaton, cap $m$ implies a budget $k_Bm$ on the total number of increments. Solve the fixed-tree parity game with this decreasing budget, using one simultaneous positional strategy. At each winning position use the offer for the least remaining budget that wins there. Each successor's least budget is at most the current one minus the number of increments. On an infinite play these budgets eventually stabilize and the tail follows the positional strategy. Thus one copy works with cap $k_Bm$.
+
+For alternating B-B\"uchi, the bounded-memory approach goes back to Vanden Boom~\cite[Theorems~4.9(c) and~4.28]{VB12}. Fijalkow et al.~\cite[Theorem~1]{FHKS} give $2(k_B!)$ memory states with polynomial loss on chronological arenas. We give a direct estimate on our trees for independent all-values counters. Mark genuine B\"uchi visits by priority 2 and other original moves by 1. A successful sink continues to visit, and subdivision moves of priority zero never count as visits. Fix a winning strategy at $m$. Partition the depths into successive finite intervals so that every compatible play sees a B\"uchi visit in each interval. Given its starting depth, a uniform end exists by finite branching, since arbitrarily long delays from that depth would yield an infinite delay. Store the last-reset order and one bit for a visit in the current interval. The interval boundaries are part of the node-dependent tables.
+
+At each reached node, state, order and bit, select an original strategy history with lexicographically greatest ordered vector, computed as in Section~\ref{sec:normal} without ticks. Use its offer. Every reply leads to a represented cell, and at an interval end its visit test succeeds before clearing the bit. To bound the cost maintain a private simulation whose ordered vector is lexicographically at most the selected one. At equality do nothing. Otherwise, on the idle choice step tick at the first differing coordinate. This is legal at $m$ since that coordinate was strictly smaller. The suffix is cleared, so the new vector is componentwise at most the representative's. Through the forced chain monotonicity preserves this inequality for the chosen reply. At the child the representative may change, restoring the lexicographic invariant. These ticks are used only in the proof. Projection gives cap $(m+1)^{k_B}-1$ with at most $2(k_B!)$ copies. Accounting for checked B preserves the B\"uchi condition using a rejecting sink for a failed check. Count the copies per state of the translated machine in this case. This argument needs the finite intervals of guaranteed visits.
 
 \paragraph{Other regular fairness assumptions.}
 For a general public regular condition $F$ with the same independence of the reaction menu, a history might have no fair extension. In the replacement argument give Builder a bit at each round start and let $P_\infty$ mean that \emph{all} bits are 1. A deterministic flag records the first zero permanently. Use
@@ -806,6 +880,16 @@ The finite-tree support argument of~\cite[Remark~2 and Theorem~2]{CLCSL} and the
 
 For example, retain only the second mode of the leftmost-branch example in the introduction. The first $b$ at depth $j$ gives value $j$, and a missing $b$ gives infinity. The unrestricted chain never stabilizes. Forbid the initial prefix $aaa$ and the least cutoff becomes two. To obtain a proper limit even without restricting the input, additionally require the root label $a$ and a $b$ by depth two. The chain then stabilizes at two on precisely this regular language.
 
+\subsection{Size of the positive constructions}\label{sec:size}
+
+With explicit finite alphabets, states, formulas and instruction lists, the one-way decisions in Theorems~\ref{thm:main}, \ref{thm:compare} and~\ref{thm:stabilize} have elementary bit complexity. This means a tower of exponentials of \emph{fixed} height in the input length. We include the given regular restriction as an explicit automaton and count numerical parameters in binary. The same assertion holds for producing the bounds and finite automata above and, given a proposed cap, the promised regular counterexamples.
+
+To see why the two variable-depth inductions do not create a variable-height tower, first remove unused counters and compress the ordered list of priorities, preserving parity and strict order. If the explicit input has length $l$, the resulting $k,d$ are $O(l)$, including the constant number of sink priorities. Distributing formulas and recording accounting bits, a pending instruction, an order of names and up to $k$ priority registers require at most $2^{\mathrm{poly}(l)}$ control types. For the original one-way inputs, every width $V$ used in the recurrences is thus at most singly exponential. Using the smaller implementation in Section~\ref{sec:parameters}, there are $O(k(d+1))$ multiplications by singly exponential factors for the width and for the affine bound on the cap. Hence the copy count and the coefficients of that affine bound are singly exponential, before applying $g_k$. Even the larger widths of the original recurrences are elementary.
+
+Next, all summary stages use \emph{one} finite monoid. With $s$ word states, $\ell$ counters and priorities through $d$, its size is at most $2^{s^2(d+2)3^\ell}$. Each test in~\eqref{eq:lists} uses a constant number of product scans before the subset construction. Take their product over at most $|\mathcal M|^3$ triples and at most $|\mathcal M|$ stages. A whole cascade has at most one move per stage in a round, with no further determinization per stage. Products of pending summaries are read from this finite state. The cut test uses a stage index, an endpoint, a finite phase and a running product. Fairness uses one pair of events per unstable stage. These sizes and the bounds in~\eqref{eq:ci}--\eqref{eq:number} use only a fixed number of layers of products, powers and powersets.
+
+The remaining constructions have fixed nesting depth. They tabulate finite choices, determinize word tests, combine recurrence events by permutations and solve finite parity games. Each operation is elementary in the size of its input. For instance one can enumerate positional strategies and test the reachable cycles after fixing them. In Section~\ref{sec:comparison} form the trace monitor first, then the game with $h'$ copies, then its objective monitor. A negative comparison uses~\eqref{eq:rightcap} to bound the search for the first failing right cap. Each search step constructs a fresh fixed-cap game from the original data. A positive comparison at a given $m$ uses a single guarded construction. For stabilization form the envelope monitor and the regular restriction once, then invoke uniform boundedness and fixed-level inclusion. These operations on elementary-size objects still have fixed nesting depth. Enumeration, writing the outputs and binary search preserve this bound. The estimate is coarse and does not cover a succinct encoding by arbitrary programs.
+
 \subsection{Further consequences}
 
 \paragraph{One-sided reports.}
@@ -822,7 +906,7 @@ Here both tests belong to Runner's objective. At level $n$ Runner must force eve
        \qquad\text{and}\qquad
     \text{every S report is strictly greater than }n .
 \]
-Write $M_n$ for this language. Reports are non-destructive, empty lists impose no condition, and updates and reports in a move are executed in order. No report affects the available transitions. These families need not increase, although all the reductions below give increasing families on all inputs. The bounds count reports per play. The reductions also work if all B values count, or if S reports reset their counter, since a reported S value is never reused. With mandatory check-reset, the one-pair constructions need no separate reset before the final report.
+Write $M_n$ for this language. Reports are non-destructive, empty lists impose no condition, and updates and reports in a move are executed in order. No report affects the available transitions. These families need not increase, although the reductions in all three numbered theorems give increasing families on all inputs. The bounds count reports per play. The reductions also work if all B values count, or if S reports reset their counter, since a reported S value is never reused. With mandatory check-reset, the one-pair constructions need no separate reset before the final report.
 
 \paragraph{Why the numerical threshold matters.}
 Kuperberg and Vanden Boom~\cite[Section~3, Theorem~4]{KV} already use BS-automata with a hierarchical translation up to BS-equivalence. See also~\cite[Section~3.4, Theorem~3.17]{VB12} for maximizing S over runs satisfying a given B budget, with corrections allowed on the budget and the resulting S values. Our test compares the S value with that exact budget. The infinite sequences of bounded and strongly unbounded gaps of~\cite[Section~3]{BC} impose different conditions as well.
@@ -835,6 +919,11 @@ Saturate all counts at $n+1$ and check reports as they occur. This commutes with
  \exists N\ \forall m\quad (m<N\ \lor\ M_m=M_N),
 \]
 a $\Sigma^0_2$ condition. Requiring $M_i\subseteq M_{i+1}$ for every $i$ adds a $\Pi^0_1$ condition. Uniform universality $\exists n\ (M_n=T_\Sigma)$ is in $\Sigma^0_1$. We use computable many-one reductions throughout.
+
+\paragraph{Finite descriptions.}
+For the classifications we may number the letters, states, offers and named replies, and encode the finite table as a list indexed by these four numbers. An entry specifies a direction, a state, a priority and a finite instruction list. Use the same finite ranges everywhere by repeating available offers and replies after totalization. In a nondeterministic table the two replies are named by direction. Missing or invalid data can be given fixed defaults. At a fixed cap, saturation followed by the finite tests above uses only bounded products, subsets, permutations and searches on explicit finite graphs. With ordinary primitive-recursive list coding these tests are primitive recursive in the table and the caps. The one-report restriction is decidable by reachability with a flag per coordinate, testing for a second report even inside a single instruction list. For the one-branch reachability form one can check the idle sink and all transitions syntactically.
+
+For each fixed source predicate in the reductions below, fix the testing program first. An input index $e$ can be supplied by a chain of $e$ increments of an initially zero register before the fixed program starts. These initialization states and the fixed instructions are enumerated by bounded loops. The descriptors, control products and scanner transitions below are then finite lists obtained by bounded loops as well. In the two-pair construction the register count and the coding primes are fixed for this program. Thus table generation is primitive recursive in $e$. The unbounded search in the simulated computation is never run to generate a table.
 
 \subsection{Comparing two finite counts}
 
@@ -914,6 +1003,17 @@ If the program halts at time $h$, all traces of length at most $h$ cost at most 
 To fix the limiting language to a proper nonempty regular language, require an initial tag and start the same construction one level later. The union is precisely the cylinder with that root tag, independently of the program. Stabilization is then equivalent to the same halting test.
 \end{proof}
 
+\paragraph{Stabilization without monotonicity.}
+For arbitrary families, nondeterministic stabilization is already $\Sigma^0_2$-complete with one B and one S, no resets and at most one report of each per play. In fact every tree in the reduction belongs to all but at most one level.
+
+Use the event syntax of Theorem~\ref{thm:onealt}. For $m\in\N$ let $C_m$ be the trees encoding a genuine prefix of length $m$ ending at an event. The goal at cap $n$ is to exclude exactly $C_n$. Accept a syntax failure as in Theorem~\ref{thm:onepair}, including a missing terminator or a non-event final state. On correct syntax keep the strict error alternative of that proof. Replace its time alternative by a choice between two scans of the nonfinal descriptors. One reports $m+1$ on B, with the extra increment at the terminator, and the other reports $m$ on S. Thus one of these scans succeeds exactly when $m\ne n$.
+
+When $m=n$, both time scans fail. If the trace is false, take a wrong register at the first bad edge $i\to i+1$. Its true source gives $\min(X,Y)\le X\le i+1\le n$, so the strict error alternative succeeds. A genuine trace has no such error. This includes $n=0$, when a well-formed zero-step trace has no update to test. We obtain
+\[
+                    M_n=T_\Sigma\mathbin{\backslash} C_n .
+\]
+The $C_n$ are pairwise disjoint since the first terminator fixes the length. Each is nonempty exactly at an event time. Finitely many events give an eventually universal family. Infinitely many events give arbitrarily late levels missing a tree that belongs to every other level. Section~\ref{sec:source} gives hardness, and fixed-level equality gives membership. The exceptional level depends on the tree, so pointwise convergence alone does not give a common cutoff. This reduction uses no monotonicity promise.
+
 These reductions can use a common fixed alphabet by binary encoding the finitely many descriptor and punctuation symbols in equal-length blocks. Execute the update at the last bit, check the code in finite control, and classify invalid codes in the syntax test. Ignore invalid codes after the first valid terminator and use whole blocks for padding. A fixed initial tag can remain a single bit.
 
 \paragraph{Logical consequence.}
@@ -948,13 +1048,13 @@ Read a prefix $a^\ell b$ on the leftmost branch with $\ell>0$, filling pair $A$ 
 An accepting path exists precisely when $\ell=2^j$, the requested event occurs, and $n$ bounds the initial length and every code on the resulting finite computation. In particular all levels increase, since a larger cap merely changes the padding lengths. The union is proper. With finitely many events only finitely many input lengths qualify, and each such length has a finite required maximum independent of the continuation. With infinitely many events the accepted lengths $2^j$ themselves give unbounded lower bounds. This proves hardness by Section~\ref{sec:source} and hence completeness.
 \end{proof}
 
-Thus stabilization for a single nondeterministic pair is undecidable and belongs to $\Sigma^0_2$. We leave its exact classification open. The two-pair construction proves sufficiency for $\Sigma^0_2$-completeness without a minimality claim.
+For a \emph{single} nondeterministic pair the distinction between these problems is essential. Without a monotonicity promise the preceding one-pair construction gives $\Sigma^0_2$-completeness. For increasing families Theorem~\ref{thm:onepair} gives undecidability even with a fixed proper regular union. Under that fixed-union promise, stabilization is equivalent to attaining the given union at some level, so it is semidecidable by regular equality. The reduction also gives $\Sigma^0_1$-hardness on the promise. For increasing families with no given union, the one-pair results here give undecidability and a $\Sigma^0_2$ upper bound.
 
 \paragraph{Nonstrict lower thresholds.}
-The classifications are unchanged if every S report must be $\ge n$. For the weak comparison require $x+k\le n\le y+k$, and for the strict one add an increment to B, giving $x+1+k\le n\le y+k$. The weak comparison has the same least cap as before. The strict comparison has least cap $x+1$ when $x<y$, so in~\eqref{eq:errors} the cost of each error alternative increases by one. The halting bound $h+1$ still suffices and genuine traces still cost $m$. In the transfer construction report both members of a pair without an extra increment. The conjunction $z\le n\le z$ enforces exactly the same equation as before.
+The classifications are unchanged if every S report must be $\ge n$. For the weak comparison require $x+k\le n\le y+k$, and for the strict one add an increment to B, giving $x+1+k\le n\le y+k$. The weak comparison has the same least cap as before. The strict comparison has least cap $x+1$ when $x<y$, so in~\eqref{eq:errors} the cost of each error alternative increases by one. The halting bound $h+1$ still suffices and genuine traces still cost $m$. For stabilization without monotonicity, test $m+2\le n$ on B or $m\ge n$ on S in the two time alternatives. Now the sole excluded level for a genuine event prefix is $m+1$, and every first error costs at most $m+1$. In the transfer construction report both members of a pair without an extra increment. The conjunction $z\le n\le z$ enforces exactly the same equation as before.
 
-\paragraph{Scope.}
-The two bounds in~\eqref{eq:preorder} are quantified separately and the two automata have separate strategies. The hardness here depends on testing opposite inequalities at the same threshold under one strategy. It gives no obstruction to Theorems~\ref{thm:compare} and~\ref{thm:stabilize}. Our positive results assume unguarded updates. They give neither a general decision procedure for cost monadic logic nor an elementary running-time bound.
+The two bounds in~\eqref{eq:preorder} are quantified separately and the two automata have separate strategies. The hardness here depends on testing opposite inequalities at the same threshold under one strategy. This distinction leaves the one-way decisions and elementary upper bounds of Sections~\ref{sec:decision}--\ref{sec:stabilization} intact. The constructions assume unguarded updates and give no general decision procedure for cost monadic logic.
+
 
 \appendix
 \section{Game and word-automaton facts}\label{app:games}
@@ -995,39 +1095,19 @@ If $r$ states recur, eventually the first $r$ are exactly those states and no la
 
 \section{Finite regression checks}\label{app:checks}
 
-The companion script \texttt{verify.py} tests finite instances of several steps. A regular tree is given by a finite graph with a label and two successors at each vertex. For a fixed cap the product with states and counts is an exact finite game for its infinite unfolding. Histories in the unfolding and in the graph lift along the same moves, including the selected directions. No depth cutoff is used.
+The companion script \texttt{verify.py} exercises finite instances of the constructions. A regular tree is presented by a finite graph with a label and two successors at each vertex. At a fixed cap the product with states and counts is an exact finite game for its unfolding, since histories retain directions even when successors coincide. The script checks positional strategies by looking for a reachable cycle with adverse maximum priority. It also compares a parity solver with exhaustive positional play on small arenas.
 
-\paragraph{Capped games.}
-The primary suite makes 83 tree queries, including coincident directions, the label guess, 18 regular left-branch witnesses and ten finite truncations of the spine example. It enumerates all 72 one- and two-copy table assignments in the example of Section~\ref{sec:width}. For each of the 572 parity games in this suite, the two returned positional strategies are checked by a separate cycle test. With a strategy fixed, an adverse recurring maximum $p$ is possible exactly when a vertex of priority $p$ lies on a reachable cycle with all priorities at most $p$. The check also verifies closure of each winning region.
+\paragraph{Bounds and responses.}
+The projection tests propagate separate maxima of original counts at each permutation and level vector. These maxima need not occur together. Separate propagation is exact because availability depends only on the simulated vector and each original update commutes with maxima. A second enumeration stores both vectors. Other checks cover the one-unit shift, compulsory and optional increments, and the routing inequalities at changes of region. The routing checks assume the component guarantees. On finite presentations the script compares budgets for distinguished resets with a direct capped solution. In particular a priority-2 inner reset followed by an idle step and a priority-1 outer reset detects a monitor that forgets the interior maximum.
 
-\paragraph{Counters and replies.}
-For one to three counters and caps zero through three, fixed-point propagation computes separate maxima of the original coordinates at each permutation and level vector. The maxima need not be attained simultaneously. The computation is exact coordinate by coordinate because edge availability depends only on the simulated vector and each original update commutes with coordinatewise maximum. A second enumeration keeps both vectors explicitly through cap two. It attains the projection estimate in all nine cases. Further tests cover the shift, both types of outer increment and periodic reset marks.
+\paragraph{Products, comparison and stabilization.}
+The script tests sharpening and repeated cut colours in small matrix monoids. It compares cap tests and qualitative cycle tests on trace graphs, replays delayed routes in public-history games and solves again at the extracted caps. For regular presentations it compares the envelope with capped play and compares two searches for a failed inclusion. It also checks the accounting translations against direct saturation.
 
-For 19 two-level arenas the script iterates the allowed number of distinguished resets and compares the resulting winning region with a direct solution. On a finite quotient a winning positional policy cannot admit a reachable cycle through a greatest even reset mark, since its repetition would win for Runner. Thus a finite budget suffices on these examples. The tests also check segment entries for both comparisons, replay the adjacent-index construction on 52 finite instances using exact inner products, and enumerate local rank inequalities and phase changes. The routing tests assume the component guarantees. The extended run repeats the rank and index suites on ten further seeds.
+\paragraph{Shared thresholds.}
+The script compares finite-control scans for~\eqref{eq:event} and~\eqref{eq:errors} with arithmetic on genuine and erroneous traces. It also exercises the padding equivalence, unary transfers and the prime encoding. These checks concern the individual constructions. They do not establish the infinite-tree results, the arithmetical classifications or the size bounds.
 
-\paragraph{Profiles and checks.}
-One test monoid closed under sharpening has 151 elements and 45 ideal classes. The script checks class and idempotent identities, the two estimates on concrete repetitions, and coverage of streamed prefixes. A second encoding tests two families of $4096$ sparse matrices each. The accounting test compares all length-six single-counter instruction strings, including checks, at caps zero through two. It tests the existence of an accurate cheap check for the dual construction on these prefixes.
-
-\paragraph{A diagnostic example.}
-A separate solver checks 22 optima on regular trees encoding traces of simple two-register programs. The automaton can select a branch with a syntax error, count configurations, or measure unary block lengths. Syntax checks use only the displayed control locations and emptiness of blocks. In particular, a syntactically valid trace need not respect a register update. In one example, a halting trace has optimum one. Repeating a displayed positive-register configuration $j$ times with block length $j$ preserves the syntactic control flow and gives $j+6$ configurations and maximum block length $j$. The optimum is then $j$. The script tests $j=1,2,3,5,8$, including trees with different continuations in the two subtrees. The program registers belong to the input generator. The automaton's transition relation receives no numerical counter argument.
-
-\paragraph{Domination.}
-For the pair example the script computes minimax values for three and four counters on bursts of lengths 0 through 12. On $90\,000$ two-vertex \emph{trace graphs} it compares a cap-two calculation with persistent overflow against a cycle test restricted to vertices with fair continuations. These graphs have no further public restriction. Separately, 75 finite public-history games have alternating offers and two counters. The script compares wins at caps 0, 1 and 2 with the qualitative test. On a qualitative win it replays delayed routes, checks fair parity by a separate cycle search, propagates coordinate bounds and solves again at the extracted cap. The small caps alone cannot establish a negative uniform answer.
-
-The domination suite also enumerates reachable true and ordered vectors with all tick subsets in eight instances, adding a ninth in extended mode. It tests the two profile estimates on repetitions for all 590 idempotents among 4096 two-state, one-counter matrices at priority zero. In a 15-element monoid it examines 60 pending-list states after arbitrary retentions and checks that resuming eager shortening leaves no cycle of arrivals without emission.
-
-\paragraph{Regular presentations and cutoffs.}
-A further parity solver is compared with exhaustive positional play on 120 games. On 345 finite presentations the script compares~\eqref{eq:env} with capped play using the size of a finite monitor product. It checks 26 witness costs. For 248 inclusion tests on families of leftmost branches, it compares searching $Q_{\mathrm{env}}\mathbin{\backslash} L_n$ with searching $L_b\mathbin{\backslash} L_n$ using a sufficient finite presentation bound $b$ for the generator. Both searches find 53 nonempty differences. Separate tests compare the direct saturated games with the accounting translations on 432 instances per convention.
-
-The script compares finite reset budgets with direct capped games on 38 more arenas, checks 900 rank shifts and repeats the matrix tests with priority tied to the action label. A forced path has a priority-2 inner reset followed by an idle step and a priority-1 outer reset. Its distinguished-reset budget must be one. Using only the priority of the closing edge would give zero. Two consecutive intervals with all $3^4$ priority assignments and three budgets give 243 further checks, including peaks on the closing edge and clearing the register between intervals.
-
-\paragraph{Simultaneous reports.}
-The script checks 4732 padding cases under each S convention. It compares the finite-control scans for~\eqref{eq:event} and~\eqref{eq:errors} with direct arithmetic on 1398 well-formed traces in 13\,980 trace--threshold tests, including 1389 traces with erroneous updates. It also checks malformed inputs, long genuine prefixes and spurious continuations. For the two-pair construction it tests 7524 unary transfers and 1155 length and cap pairs in a prime-encoding example.
-
-These finite tests do not implement the general algorithms or establish the transfinite induction, the universal assertions over infinite trees or the computability lower bounds.
-
-\subsection*{Formalization}
-The companion Lean~4 development proves all twenty numbered results in the totalized model, including uniform boundedness, domination and eventual constancy relative to a regular language. Its 205 modules contain 1,088 theorem roots. For Theorems~\ref{thm:onealt}--\ref{thm:twopair}, it proves the $\Sigma^0_2$- and $\Sigma^0_1$-completeness results and the undecidability assertion for numerical codes of finite transition tables. The proofs use an alternative trace encoding, bounded search over finite graphs and classical choice for fixed finite enumerations. The reductions on input codes are primitive recursive. General code extraction, the unnumbered logical variants and the finite tests in \texttt{verify.py} lie outside these proofs.
+\section*{Formalization}
+The \doi{10.5281/zenodo.25757614}{archived Lean~4 development} proves all twenty numbered statements in the totalized model. It comprises 205 modules and 1,088 theorem roots. The independent kernel check recorded in the archive covers 16,573 declarations, including dependencies. For Theorems~\ref{thm:onealt}--\ref{thm:twopair} the results are about numerical codes of finite transition tables. The proofs use an alternative trace encoding, bounded searches on finite graphs and \texttt{Classical.choice} for fixed finite enumerations. For each source predicate the reduction on input indices is primitive recursive. The archive covers the numbered conclusions with the original estimates. The sharper estimates, elementary complexity analysis, one-pair stabilization argument without monotonicity, other unnumbered variants, general code extraction and the independent tests in \texttt{verify.py} are outside its scope.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
@@ -1036,6 +1116,12 @@ Qian Peng and Peiwei Wu conceived the research program, formulated the algorithm
 \small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}
+
+\bibitem{BTCV}
+M.~Benedikt, B.~ten Cate, T.~Colcombet and M.~Vanden Boom.
+\doi{10.1109/LICS.2015.36}{The complexity of boundedness for guarded logics}.
+In \emph{LICS 2015}, pp.~293--304. IEEE Computer Society, 2015.
+\href{https://www.cs.ox.ac.uk/people/michael.vandenboom/papers/LICS15-gnfpb-long.pdf}{Extended text}.
 
 \bibitem{Bes}
 A.~B\`es.
@@ -1078,6 +1164,12 @@ See especially Section~7.9, Proposition~7.42, pp.~141--145.
 T.~Colcombet.
 \doi{10.2168/LMCS-9(3:3)2013}{Regular cost functions, Part I: Logic and algebra over words}.
 \emph{Logical Methods in Computer Science} \textbf{9}(3), article~3, pp.~1--47, 2013.
+
+\bibitem{FFT}
+T.~Colcombet.
+\doi{10.4171/Automata-1/18}{The factorisation forest theorem}.
+In J.-\'E.~Pin (ed.), \emph{Handbook of Automata Theory}, vol.~1, pp.~653--693. EMS Press, 2021.
+\href{https://www.irif.fr/~colcombe/Publications/handbook-fft-colcombet_non-final.pdf}{Author's text}.
 
 \bibitem{CD}
 T.~Colcombet and L.~Daviaud.

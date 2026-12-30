@@ -2,8 +2,9 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint using the preferred citation."
 type: software
 title: "Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata"
-version: "1.1.2"
+version: "1.2.0"
 date-released: "2026-12-29"
+doi: "10.5281/zenodo.25757614"
 repository-code: "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata"
 license: CC-BY-4.0
 authors:
@@ -20,7 +21,8 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: "2026-12-29"
-  version: "1.1.2"
+  version: "1.2.0"
+  doi: "10.5281/zenodo.25757614"
   notes: "Preprint"
   url: "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata"
   authors:

@@ -1,74 +1,64 @@
 # Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata
 
-[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026 · v1.1.2
+[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff)
-
-[All published versions](https://doi.org/10.5281/zenodo.25757614) · [Previous manuscript (v1.1.1)](https://doi.org/10.5281/zenodo.25764058)
-
-The Lean 4 companion now covers all twenty numbered results. The mathematical statements and proofs in the paper are unchanged.
+[Manuscript source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Published paper and companion](https://zenodo.org/records/25776028)
 
 ## Results
 
-The automata run on full infinite binary trees. Independent counters increment, idle or reset without guarding transitions. A strategy may depend on the entire input tree, and the bound must hold on every play of the strategy.
+On full infinite binary trees, let $f$ and $g$ be the costs of two one-way alternating parity automata. The input specifies any finite number of independent counters. They can increment, idle and reset. Numerical values do not guard transitions. A strategy may depend on the entire tree, and its bound must hold on every play.
 
-- **Uniform boundedness.** Sections 2–8 decide whether one cap works on all trees and compute a witness on success. The simultaneous response theorem applies to arbitrary trees. Its proof uses ordinal ranks.
-- **Domination and equivalence.** Section 9 decides the boundedness preorder $f \preceq g$ for two alternating automata. For each right cap, a positive answer supplies a left cap. On failure the algorithm returns a right sublevel on which the left value is unbounded and a regular counterexample for any proposed left cap. Mutual domination gives equivalence. Uniform universality is the special case $g=0$. Pointwise numerical comparison is undecidable.
-- **Eventual constancy.** Section 10 decides stabilization relative to any regular input language, returning the least cutoff and an automaton for the limit on success. A failed cutoff has a regular witness of finite cost above that cutoff. The regular overapproximation used here can contain nonregular trees of infinite cost.
+- **Uniform boundedness.** Sections 2–8 decide whether one bound suffices on all trees and compute a witness on success. The simultaneous response construction works on arbitrary trees.
+- **Domination.** Section 9 decides whether for every $m$ there is an $n$ such that $g(t)\le m$ implies $f(t)\le n$ for every tree $t$. On success one can compute the least such $n$ for each $m$. On failure one can compute a single $m$ and, for each $n$, a regular counterexample. Mutual domination gives equivalence. The case $g=0$ gives uniform boundedness.
+- **Eventual constancy.** Section 10 decides stabilization of the sublevels on any given regular input language. It computes the least cutoff and a limit automaton on success. On failure every proposed cutoff has a regular witness of finite cost above it.
 
-These results cover all-values B, checked B and dual S sublevels. Complementing the S sublevels gives the corresponding stabilization result for strict S superlevels. The positive algorithms give computable bounds without an elementary running-time estimate.
+These decisions include checked B costs and dual S sublevels. The arguments give elementary time bounds for explicit one-way descriptions. For fixed automata with $k$ right counters, domination implies a bound $2^{O((m+1)^k\log(m+2))}$ on the least left cap. A polynomial suffices for a nondeterministic B or alternating B-Büchi automaton on the right. Even for deterministic pairs, the degree cannot be fixed independently of the automata.
 
 ## One strategy at a shared threshold
 
-Section 11 requires one strategy to make every B report at most $n$ and every S report strictly greater than that same $n$. All hardness reductions give increasing families.
+Section 11 requires the same strategy to keep every B report at most $n$ and every S report strictly above $n$.
 
-| Model | Task | Classification |
+| Model | Task and hypothesis | Result |
 | --- | --- | --- |
-| Alternating, one B and one S | Stabilization | $\Sigma^0_2$-complete |
-| Nondeterministic, two B and two S | Stabilization | $\Sigma^0_2$-complete |
-| Nondeterministic, one B and one S | Uniform universality | $\Sigma^0_1$-complete |
-| Nondeterministic, one B and one S | Stabilization | Undecidable even with a fixed proper regular union, in $\Sigma^0_2$ |
+| Alternating, one pair | Stabilization, increasing | $\Sigma^0_2$-complete |
+| Nondeterministic, two pairs | Stabilization, increasing | $\Sigma^0_2$-complete |
+| Nondeterministic, one pair | Uniform universality | $\Sigma^0_1$-complete even on increasing families with union all trees |
+| Nondeterministic, one pair | Stabilization, no monotonicity promise | $\Sigma^0_2$-complete even when each tree misses at most one level |
+| Nondeterministic, one pair | Stabilization, increasing | Undecidable even with a fixed proper regular union |
 
-The one-pair reductions use no resets and at most one report per counter per play under non-destructive reporting. The two-pair construction uses repeated reports and resets. The exact classification of stabilization for one nondeterministic pair remains open here.
+The one-pair reductions use no resets and at most one non-destructive report per counter per play. The two-pair construction uses repeated reports and resets. For an increasing family with a promised, given regular union, stabilization is semidecidable by testing equality with that union. The exact classification for an increasing nondeterministic one-pair family with no given union is left undecided here.
 
-## Lean 4 companion
+## Formalization
 
-The archive `MulticounterDistanceParity-lean4-e2e-v112.tar.gz` contains 205 Lean modules and 1,088 theorem roots. The proofs use the totalized model of Section 2. For Theorems 18–20 the development proves both membership and hardness on numerical codes of finite transition tables, including the separate undecidability result for a fixed proper regular union. It uses a different trace encoding, bounded searches over finite graphs and classical choice for fixed finite enumerations. The maps from input indices to table codes are proved primitive recursive. General code extraction, unnumbered logical variants and the finite tests in `verify.py` are outside these proofs.
+The [archived Lean 4 companion](MulticounterDistanceParity-lean4-e2e-v120.tar.gz) proves all twenty numbered statements in the totalized model of Section 2 with the original estimates. It comprises 205 modules and 1,088 theorem roots. The independent kernel check recorded there covers 16,573 declarations including dependencies. For Theorems 18–20 both membership and hardness concern numerical codes of finite transition tables. This includes the separate undecidability result with a fixed proper regular union. The proofs use an alternative trace encoding, bounded graph searches and `Classical.choice` for fixed finite enumerations. For each source predicate the map from input indices to table codes is proved primitive recursive.
 
-Keep the archive beside the paper files. `SHA256SUMS.txt` covers exactly five files, `CITATION.cff`, `README.md`, `main.pdf`, `main.tex` and `verify.py`. It excludes `.zenodo.json` and the separate archive. The archive has its own internal `SHA256SUMS`. Use Python 3.12 or newer with the standard `lzma` module for the following commands. Extract into a new empty directory.
+The twenty numbered statements are unchanged here. The sharper estimates, elementary complexity analysis, one-pair stabilization argument without monotonicity, other unnumbered variants, general code extraction and the independent tests in `verify.py` are outside the formalization.
 
-```sh
-shasum -a 256 -c SHA256SUMS.txt
-mkdir companion
-python3 -I -B -m tarfile --filter data -e MulticounterDistanceParity-lean4-e2e-v112.tar.gz companion
+Extract `MulticounterDistanceParity-lean4-e2e-v120.tar.gz` into a subdirectory `companion` and run:
+
+~~~sh
 python3 -I -B -W error companion/verify_artifact.py main.tex
 python3 -I -B -W error companion/coverage.py main.tex
-```
+~~~
 
-Both scripts accept the v1.1.1 and v1.1.2 sources. They verify the paper manifest and the repository metadata when present. The public deposit may omit `.zenodo.json`. Without a path they look for the paper beside the extracted directory or in its sibling `upstream` directory. The first command on the extracted evidence checks both archived build reports and the export. The second prints the full statement map. Neither reruns a proof kernel. See `companion/SCOPE.md` for the mathematical comparison.
+This compares all 20 numbered statements verbatim against the preserved Lean 4 sources, exports, and logs from [the v1.1.2 verification deposit](https://zenodo.org/records/25776028) (and also validates v1.1.1 and v1.1.2 editions directly).
 
 ## Reproduction
 
-Run from the directory containing the paper with Python 3.8 or later, assertions enabled, and Tectonic. The verifier uses only the Python standard library. The build below uses a populated Tectonic cache and fixes the PDF timestamp. Check the distributed hashes before rebuilding, as different toolchains can change the PDF.
+The finite checks use the Python standard library with assertions enabled. From this source directory run
 
-```sh
+~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
-OMP_NUM_THREADS=1 python3 -I -B -W error verify.py --extended
-tectonic --only-cached -Z deterministic-mode main.tex
-```
+python3 -B -W error verify.py
+~~~
 
-Both runs print one JSON report with separate results for three suites. If invoked with `-O`, the script restarts under the same interpreter in isolated mode with assertions enabled before running the tests.
+The three suites exercise finite parity games and routing, trace comparison and delayed decisions, and stabilization and shared-threshold constructions. Appendix B explains their scope. The general decision procedures and the reductions are mathematical proofs.
 
-- `boundedness` checks capped parity games, normalization, simultaneous replies, rank and routing conditions, path products and accounting. The default seed is 4802. The extended run repeats the rank and adjacent-index tests with seeds 4803 through 4812.
-- `domination` compares finite graph tests on 90,000 two-vertex trace graphs. Separately it solves 75 alternating public-history instances and checks delayed routing and extracted bounds on qualitative wins. It also tests projection, shortening and fair continuation. The extended run adds the three-counter cap-two projection.
-- `stabilization` compares qualitative and capped games on 345 regular presentations, tests 248 language differences and checks both threshold translations. It exercises the shared-padding, trace and transfer constructions. A forced interior priority peak and 243 interval-budget checks detect reset marks that forget earlier priorities or omit the closing edge.
-
-Appendix B gives details. These checks cover finite instances. The general synthesis algorithms, ordinal induction and computability lower bounds are proved in the paper.
+To typeset the manuscript with a populated Tectonic cache, run `tectonic --only-cached -Z deterministic-mode main.tex` from the same directory.
 
 ## Related work
 
-The [companion parity-index paper](https://doi.org/10.5281/zenodo.25757170) supplies the adjacent-index, ordinal-region and summary methods adapted here. The present paper treats simultaneous responses for independent counters, including compulsory interruptions and resets with arbitrary interval maxima. The word-game decision statement specializes [Colcombet’s habilitation, §7.9, Proposition 7.42](https://www.irif.fr/~colcombe/Publications/habilitation-colcombet_v1.1.pdf#page=141).
+The [parity-index paper](https://doi.org/10.5281/zenodo.25757170) supplies the adjacent-index, ordinal-region and summary methods adapted here. Independent counters require handling compulsory interruptions and resets with arbitrary interval maxima. The decision part of the word game specializes [Colcombet’s habilitation, Proposition 7.42](https://frec.labri.fr/uploads/Site/FREC-D6.pdf#page=143). Sections 6–7 give a direct proof with an explicit bound.
 
 ## Author contributions and use of AI
 
