@@ -3,8 +3,7 @@
 
 Use Python 3.8 or later. The command line re-enables assertions if needed.
 Each suite has its own scope for the game solver, action encoding, caches
-and statistics. Only
-standard library imports are shared. These tests do not implement general
+and statistics. Only standard library imports are shared. These tests do not implement general
 synthesis or verify the infinite and computability arguments.
 """
 import argparse
@@ -3130,6 +3129,207 @@ def stabilization():
     return {"status": "PASS", "counts": dict(stats)}
 
 
+def ordered_histories():
+    """Small independent oracles for the quantitative bounds in Sections 9 and 10."""
+    stats = Counter()
+    # Check every lexicographic replacement, including cases where the
+    # unrepaired vector would overflow the very next compulsory increment.
+    for k in range(1, 4):
+        for cap in range(3):
+            vectors = list(product(range(cap + 1), repeat=k))
+            for i, larger in enumerate(vectors):
+                for v in vectors[:i+1]:
+                    fixed = list(v)
+                    if v != larger:
+                        j = next(j for j in range(k) if v[j] != larger[j])
+                        fixed[j] += 1
+                        fixed[j+1:] = [0] * (k - j - 1)
+                    assert all(x <= y for x, y in zip(fixed, larger))
+                    stats["suffix_repairs"] += 1
+                    if any(x == cap > y for x, y in zip(v, larger)):
+                        stats["unrepaired_overflows"] += 1
+    assert stats["unrepaired_overflows"]
+
+    def image(states, letter):
+        return frozenset().union(*(letter[q] for q in states))
+
+    def advance(tree, letter, accepting):
+        # Addresses are relative to the root. Losing an older sibling
+        # changes the address even if the node itself survives.
+        def step(node, excluded, old, new):
+            label, children = node
+            kept = image(label, letter) - excluded
+            if not kept:
+                return None, set(), set()
+            same = {new} if old == new else set()
+            stable, green = same.copy(), set()
+            younger, used = [], set()
+            for i, child in enumerate(children):
+                nxt, stays, hits = step(child, excluded | used, old + (i,),
+                                         new + (len(younger),))
+                if nxt is not None:
+                    younger.append(nxt)
+                    used.update(nxt[0])
+                    stable.update(stays)
+                    green.update(hits)
+            fresh = (kept & accepting) - used
+            if fresh:
+                younger.append((fresh, ()))
+                used.update(fresh)
+            if used == kept:
+                return (kept, ()), same, same
+            return (kept, tuple(younger)), stable, green
+        return step(tree, set(), (), ()) if tree else (None, set(), set())
+
+    def verify_intervals(node, chains):
+        # Reconstruct labels from shape and private counts alone.
+        pos = [0] * len(chains)
+
+        def visit(t):
+            label, children = t
+            recovered = set()
+            for child in children:
+                recovered.update(visit(child))
+            private = label - recovered
+            assert private
+            for i, chain in enumerate(chains):
+                n = len(private.intersection(chain))
+                recovered.update(chain[pos[i]:pos[i]+n])
+                pos[i] += n
+            assert label == recovered
+            return recovered
+
+        if node:
+            visit(node)
+
+    def tree_decision(initial, chains, accepting, prefix, cycle):
+        tree = (initial, ())
+        for letter in prefix:
+            tree = advance(tree, letter, accepting)[0]
+            verify_intervals(tree, chains)
+        seen, events = {}, []
+        while tree not in seen:
+            seen[tree] = len(events)
+            for letter in cycle:
+                tree, stays, hits = advance(tree, letter, accepting)
+                verify_intervals(tree, chains)
+                events.append((stays, hits))
+                stats["ordered_updates"] += 1
+        tail = events[seen[tree]:]
+        return bool(set.intersection(*(a for a, _ in tail)) &
+                    set.union(*(b for _, b in tail)))
+
+    def cycle_decision(initial, accepting, prefix, cycle):
+        # Direct reachability on (state, position in period). No tree update.
+        for letter in prefix:
+            initial = image(initial, letter)
+
+        def edges(v):
+            q, i = v
+            return {(t, (i+1) % len(cycle)) for t in cycle[i][q]}
+
+        def reach(frontier):
+            seen = set()
+            while frontier:
+                x = frontier.pop()
+                if x not in seen:
+                    seen.add(x)
+                    frontier.update(edges(x) - seen)
+            return seen
+
+        return any(q in accepting and (q, i) in reach(edges((q, i)))
+                   for q, i in reach({(q, 0) for q in initial}))
+
+    def check(chains, accepting, prefix, cycle):
+        initial = frozenset({0})
+        answer = cycle_decision(initial, accepting, prefix, cycle)
+        assert tree_decision(initial, chains, accepting, prefix, cycle) == answer
+        stats["accepted_periodic" if answer else "rejected_periodic"] += 1
+
+    # All one-letter transitions on one two-state chain and a singleton,
+    # followed by seeded words with unrelated prefixes and longer periods.
+    rng = Random(23791)
+    for chains in [((0, 1), (2,)), ((0, 1, 2), (3, 4), (5, 6))]:
+        initials = [frozenset().union(*parts) for parts in product(
+            *([chain[:i] for i in range(len(chain)+1)] for chain in chains))]
+        size = sum(map(len, chains))
+        if size == 3:
+            for letter in product(initials, repeat=size):
+                for part in chains:
+                    check(chains, frozenset(part), (), (letter,))
+        for _ in range(400):
+            word = [tuple(rng.choice(initials) for _ in range(size))
+                    for _ in range(rng.randint(2, 8))]
+            cut = rng.randrange(len(word))
+            check(chains, frozenset(rng.choice(chains)), word[:cut], word[cut:])
+    assert stats["accepted_periodic"] and stats["rejected_periodic"]
+
+    # Test the small event permutation with a public maximum between visits
+    # to each position. Events 0 and 1 denote increment and reset, 2 is a dummy.
+    def permutation_period(period):
+        order, peaks = [0, 1, 2], [0, 0, 0]
+        seen, outputs = {}, []
+        while (tuple(order), tuple(peaks)) not in seen:
+            seen[tuple(order), tuple(peaks)] = len(outputs)
+            for mask, priority in period:
+                for event in [2] + [i for i in (0, 1) if mask & (1 << i)]:
+                    if event == 2:
+                        peaks = [max(x, priority) for x in peaks]
+                    j = order.index(event)
+                    prefix = order[:j+1]
+                    valid = (0 not in prefix or 1 in prefix) and peaks[j] % 2 == 0
+                    outputs.append((j, peaks[j], valid))
+                    order.insert(0, order.pop(j))
+                    peaks[j] = 0
+        return max(outputs[seen[tuple(order), tuple(peaks)]:])[2]
+
+    for period in product(product(range(4), range(4)), repeat=3):
+        events = {bit for mask, _ in period for bit in (1, 2) if mask & bit}
+        direct = (1 not in events or 2 in events) and max(p for _, p in period) % 2 == 0
+        assert permutation_period(period) == direct
+        stats["public_event_periods"] += 1
+    return {"status": "PASS", "counts": dict(stats)}
+
+
+def stage_intervals():
+    """Check the unstable-list interval argument against a graph cycle test."""
+    counts = Counter()
+    # A round has no arrival, an arrival, or an arrival and emission.
+    # The source vertices below are the round-start configurations.
+    for vertices in product(range(3), repeat=6):
+        for events in product(range(3), repeat=5):
+            reach = [1 << i for i in range(3)]
+            for i, event in enumerate(events):
+                if event != 2:
+                    reach[vertices[i]] |= 1 << vertices[i+1]
+            for k in range(3):
+                for j in range(3):
+                    if reach[j] & (1 << k):
+                        reach[j] |= reach[k]
+            if any(event == 1 and reach[vertices[i+1]] & (1 << vertices[i])
+                   for i, event in enumerate(events)):
+                counts["unfair_cycle"] += 1
+                continue
+            counts["fair_graph"] += 1
+            used, start = set(), 0
+            for i, event in enumerate(events):
+                if event:
+                    block = set(vertices[start:i+1])
+                    assert used.isdisjoint(block)
+                    if used:
+                        counts["adjacent_blocks"] += 1
+                    used.update(block)
+                    start = i + 1
+                    if event == 2:
+                        # After a clearing the final vertex may recur immediately.
+                        if vertices[start] in used:
+                            counts["clearing_endpoint_reused"] += 1
+                        used.clear()
+                assert used.isdisjoint(vertices[start:i+2])
+    assert min(counts.values()) > 0 and len(counts) == 4
+    return {"status": "PASS", "counts": dict(counts)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extended", action="store_true",
@@ -3140,6 +3340,8 @@ def main():
         "boundedness": boundedness(args.extended),
         "domination": domination(args.extended),
         "stabilization": stabilization(),
+        "ordered_histories": ordered_histories(),
+        "stage_intervals": stage_intervals(),
         "status": "PASS",
     }
     print(json.dumps(results, sort_keys=True, indent=2))
