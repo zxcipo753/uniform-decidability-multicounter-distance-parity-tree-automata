@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For one-way alternating parity automata on full infinite binary trees, we decide whether one bound on all counter values suffices to accept every tree. The counters independently increment, idle or reset, and their number is part of the input. We decide the boundedness preorder f ≼ g and induced equivalence for two such automata. We also decide whether the threshold languages eventually stabilize on a given regular language, computing the least cutoff and a limit automaton on positive instances. These results include checked B costs and dual S sublevels.\n\nThe proof compresses refutations on arbitrary trees. For domination we retain the right counter histories until the left bound has been eliminated. For stabilization a regular language agreeing with the finite domain on regular trees suffices. If one strategy must keep B reports at most n and S reports strictly above the same n, stabilization is Σ⁰₂-complete with one counter of each kind under alternation or two of each under nondeterminism. For this joint test uniform universality is Σ⁰₁-complete for nondeterministic automata with one pair. The hard families are increasing, and the one-pair reductions use no resets and at most one report per counter per play.\n\nThe Stage-1 Lean 4 development proves Lemmas 2, 4, 9, 10, 11 and 17 and Corollary 13 in the totalized model, while the other 13 numbered results, including Theorem 1, remain partial with 27 groups of open obligations.",
+  "description": "For one-way alternating parity automata on full infinite binary trees, we decide whether one bound on all counter values suffices to accept every tree. The counters independently increment, idle or reset, and their number is part of the input. We decide the boundedness preorder f ≼ g and induced equivalence for two such automata. We also decide whether the threshold languages eventually stabilize on a given regular language, computing the least cutoff and a limit automaton on positive instances. These results include checked B costs and dual S sublevels.\n\nThe proof compresses refutations on arbitrary trees. For domination we retain the right counter histories until the left bound has been eliminated. For stabilization a regular language agreeing with the finite domain on regular trees suffices. If one strategy must keep B reports at most n and S reports strictly above the same n, stabilization is Σ⁰₂-complete with one counter of each kind under alternation or two of each under nondeterminism. For this joint test uniform universality is Σ⁰₁-complete for nondeterministic automata with one pair. The hard families are increasing, and the one-pair reductions use no resets and at most one report per counter per play.\n\nThe Lean 4 companion proves all twenty numbered results, including the last three on numerical codes for finite transition tables. The reductions on codes are primitive recursive and use classical choice for fixed finite enumerations, with general code extraction, the unnumbered logical variants and the independent finite tests in verify.py outside the scope of the formalization.",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25757614",

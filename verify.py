@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Finite regression tests for multi-counter distance-parity tree automata.
 
-Use Python 3.8 or later, with assertions enabled. Each suite has its own
-scope for the game solver, action encoding, caches and statistics. Only
+Use Python 3.8 or later. The command line re-enables assertions if needed.
+Each suite has its own scope for the game solver, action encoding, caches
+and statistics. Only
 standard library imports are shared. These tests do not implement general
 synthesis or verify the infinite and computability arguments.
 """
@@ -17,7 +18,14 @@ from itertools import combinations, combinations_with_replacement, product
 from random import Random
 
 if not __debug__:
-    raise RuntimeError("Run with assertions enabled.")
+    if __name__ != "__main__":
+        raise RuntimeError("Import with assertions enabled.")
+    # Optimization removes the checks themselves. Restart in isolation so
+    # PYTHONOPTIMIZE cannot turn them off again.
+    import os
+    import sys
+    os.execv(sys.executable, [sys.executable, "-I", "-B", "-W", "error",
+                              os.path.abspath(__file__), *sys.argv[1:]])
 
 
 def boundedness(extended):

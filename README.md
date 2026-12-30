@@ -1,12 +1,12 @@
 # Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata
 
-[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026 · v1.1.1
+[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026 · v1.1.2
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff)
 
-[Published manuscript (v1.1.0)](https://doi.org/10.5281/zenodo.25760380) · [All published versions](https://doi.org/10.5281/zenodo.25757614)
+[All published versions](https://doi.org/10.5281/zenodo.25757614) · [Previous manuscript (v1.1.1)](https://doi.org/10.5281/zenodo.25764058)
 
-This local candidate adds a Stage-1 Lean 4 companion to the published manuscript. The mathematical statements and proofs are unchanged.
+The Lean 4 companion now covers all twenty numbered results. The mathematical statements and proofs in the paper are unchanged.
 
 ## Results
 
@@ -31,34 +31,34 @@ Section 11 requires one strategy to make every B report at most $n$ and every S 
 
 The one-pair reductions use no resets and at most one report per counter per play under non-destructive reporting. The two-pair construction uses repeated reports and resets. The exact classification of stabilization for one nondeterministic pair remains open here.
 
-## Stage-1 Lean 4 companion
+## Lean 4 companion
 
-In the totalized model the development proves 7 of 20 numbered results, namely Lemmas 2, 4, 9, 10, 11 and 17 and Corollary 13. Lemma 17 includes both leastness and agreement on regular trees. Theorems 1, 3, 8, 14, 16 and 18–20, Lemmas 5 and 15, Corollaries 6 and 12 and Proposition 7 remain partial. The 27 groups of open obligations are listed in `SCOPE.md` and `verification.json` inside the archive. The uniform decision algorithm remains open in Lean.
+The archive `MulticounterDistanceParity-lean4-e2e-v112.tar.gz` contains 205 Lean modules and 1,088 theorem roots. The proofs use the totalized model of Section 2. For Theorems 18–20 the development proves both membership and hardness on numerical codes of finite transition tables, including the separate undecidability result for a fixed proper regular union. It uses a different trace encoding, bounded searches over finite graphs and classical choice for fixed finite enumerations. The maps from input indices to table codes are proved primitive recursive. General code extraction, unnumbered logical variants and the finite tests in `verify.py` are outside these proofs.
 
-The separate archive **`MulticounterDistanceParity-lean4-stage1-v111.tar.gz`** has SHA-256 `7d4e53061109c75845ceccb94ffe2565acaf8e5cd5bb710086c22f9e3af3ed3e`. Place it beside `main.tex` and `verify.py`. From that directory, use Python 3.12 or later for filtered extraction, with XZ available for the offline check. The files are at the archive root. Extract into a new directory.
+Keep the archive beside the paper files. `SHA256SUMS.txt` covers exactly five files, `CITATION.cff`, `README.md`, `main.pdf`, `main.tex` and `verify.py`. It excludes `.zenodo.json` and the separate archive. The archive has its own internal `SHA256SUMS`. Use Python 3.12 or newer with the standard `lzma` module for the following commands. Extract into a new empty directory.
 
 ```sh
-printf '%s  %s\n' '7d4e53061109c75845ceccb94ffe2565acaf8e5cd5bb710086c22f9e3af3ed3e' 'MulticounterDistanceParity-lean4-stage1-v111.tar.gz' | shasum -a 256 -c -
-mkdir stage1
-python3 -m tarfile --filter data -e MulticounterDistanceParity-lean4-stage1-v111.tar.gz stage1
-python3 -I -B -W error stage1/verify_artifact.py main.tex
-python3 -I -B -W error stage1/coverage.py main.tex
+shasum -a 256 -c SHA256SUMS.txt
+mkdir companion
+python3 -I -B -m tarfile --filter data -e MulticounterDistanceParity-lean4-e2e-v112.tar.gz companion
+python3 -I -B -W error companion/verify_artifact.py main.tex
+python3 -I -B -W error companion/coverage.py main.tex
 ```
 
-The first script checks the archived evidence against both recorded builds. It accepts either the v1.1.0 manuscript or this candidate and can also run without a manuscript argument. The second prints the statement map for the supplied source. Neither command reruns a proof kernel.
+Both scripts accept the v1.1.1 and v1.1.2 sources. They verify the paper manifest and the repository metadata when present. The public deposit may omit `.zenodo.json`. Without a path they look for the paper beside the extracted directory or in its sibling `upstream` directory. The first command on the extracted evidence checks both archived build reports and the export. The second prints the full statement map. Neither reruns a proof kernel. See `companion/SCOPE.md` for the mathematical comparison.
 
 ## Reproduction
 
-Run from the directory containing the paper with Python 3.8 or later, assertions enabled, and Tectonic. The verifier uses only the Python standard library. The build below fixes the PDF timestamp. Check the distributed hashes before rebuilding, as different toolchains can change the PDF.
+Run from the directory containing the paper with Python 3.8 or later, assertions enabled, and Tectonic. The verifier uses only the Python standard library. The build below uses a populated Tectonic cache and fixes the PDF timestamp. Check the distributed hashes before rebuilding, as different toolchains can change the PDF.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
 OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
 OMP_NUM_THREADS=1 python3 -I -B -W error verify.py --extended
-SOURCE_DATE_EPOCH=1798502400 tectonic -X compile main.tex
+tectonic --only-cached -Z deterministic-mode main.tex
 ```
 
-Both runs print one JSON report with separate results for three suites.
+Both runs print one JSON report with separate results for three suites. If invoked with `-O`, the script restarts under the same interpreter in isolated mode with assertions enabled before running the tests.
 
 - `boundedness` checks capped parity games, normalization, simultaneous replies, rank and routing conditions, path products and accounting. The default seed is 4802. The extended run repeats the rank and adjacent-index tests with seeds 4803 through 4812.
 - `domination` compares finite graph tests on 90,000 two-vertex trace graphs. Separately it solves 75 alternating public-history instances and checks delayed routing and extracted bounds on qualitative wins. It also tests projection, shortening and fair continuation. The extended run adds the three-counter cap-two projection.
@@ -69,3 +69,7 @@ Appendix B gives details. These checks cover finite instances. The general synth
 ## Related work
 
 The [companion parity-index paper](https://doi.org/10.5281/zenodo.25757170) supplies the adjacent-index, ordinal-region and summary methods adapted here. The present paper treats simultaneous responses for independent counters, including compulsory interruptions and resets with arbitrary interval maxima. The word-game decision statement specializes [Colcombet’s habilitation, §7.9, Proposition 7.42](https://www.irif.fr/~colcombe/Publications/habilitation-colcombet_v1.1.pdf#page=141).
+
+## Author contributions and use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
