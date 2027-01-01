@@ -1,35 +1,33 @@
-cff-version: 1.2.0
-message: "Please cite the accompanying preprint using the preferred citation."
+cff-version: "1.2.0"
+message: "Please cite the accompanying preprint when using this work or its verification code."
 type: software
-title: "Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata"
-version: "1.2.1"
+title: "Deciding Domination for Alternating Distance–Parity Tree Automata with Independent Counters"
+authors:
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.2.2"
 date-released: "2026-12-29"
 doi: "10.5281/zenodo.25757614"
-repository-code: "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata"
 license: CC-BY-4.0
-authors:
-  - family-names: Peng
-    given-names: Qian
-    email: qianpeng@student.unimelb.edu.au
-    orcid: "https://orcid.org/0009-0009-2486-2485"
-  - family-names: Wu
-    given-names: Peiwei
-    orcid: "https://orcid.org/0009-0008-3096-1669"
+repository-code: "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata"
 preferred-citation:
   type: unpublished
-  title: "Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata"
-  year: 2026
-  month: 12
-  date-released: "2026-12-29"
-  version: "1.2.0"
-  doi: "10.5281/zenodo.25757614"
-  notes: "Preprint"
-  url: "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata"
+  title: "Deciding Domination for Alternating Distance–Parity Tree Automata with Independent Counters"
   authors:
-    - family-names: Peng
-      given-names: Qian
-      email: qianpeng@student.unimelb.edu.au
+    - family-names: "Peng"
+      given-names: "Qian"
+      email: "qianpeng@student.unimelb.edu.au"
       orcid: "https://orcid.org/0009-0009-2486-2485"
-    - family-names: Wu
-      given-names: Peiwei
+    - family-names: "Wu"
+      given-names: "Peiwei"
       orcid: "https://orcid.org/0009-0008-3096-1669"
+  version: "1.2.2"
+  date-released: "2026-12-29"
+  year: 2026
+  doi: "10.5281/zenodo.25757614"
+  url: "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata"

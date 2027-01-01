@@ -3,8 +3,8 @@
 
 Use Python 3.8 or later. The command line re-enables assertions if needed.
 Each suite has its own scope for the game solver, action encoding, caches
-and statistics. Only standard library imports are shared. These tests do not implement general
-synthesis or verify the infinite and computability arguments.
+and statistics. Only standard library imports are shared. These tests do not
+implement general synthesis or verify the infinite and computability arguments.
 """
 import argparse
 import collections
@@ -3116,6 +3116,222 @@ def stabilization():
                     history[color] = (j, None)
         assert stats["repeated_cut_checks"] and stats["strict_sharpenings"]
 
+    def test_threshold_pairs():
+        """One B budget and one S demand, after the accounting translation.
+
+        In each arena b spends, s earns, ? reports S and - is idle. Every
+        spend is charged. The full product uses no exit payments.
+        """
+        inf = float("inf")
+        rng = Random(2477)
+
+        def check(owner, color, moves, example=False):
+            h = len(moves)
+            ids = range(h)
+
+            def expanded(b, d):
+                triples = list(product(ids, range(b+1), range(d+1)))
+                keys = {v: i for i, v in enumerate(triples)}
+                sink = len(keys)
+                adj = []
+                for q, budget, need in triples:
+                    row = []
+                    for a, j in moves[q]:
+                        if (a == "b" and not budget) or (a == "?" and need):
+                            row.append(sink)
+                        else:
+                            row.append(keys[j, budget - (a == "b"),
+                                            max(0, need - (a == "s"))])
+                    adj.append(row)
+                win = regions([owner[x[0]] for x in triples]+[0],
+                              [color[x[0]] for x in triples]+[1], adj+[[sink]])[0]
+                return {q for q in ids if keys[q, b, d] in win}
+
+            def cut_game(exit_test):
+                def target(a, q):
+                    res = exit_test(a, q)
+                    return q if res is None else (h if res else h+1)
+                adj = [[target(a, q) for a, q in row] for row in moves]
+                return regions(owner+[0, 0], color+[0, 1],
+                               adj+[[h], [h+1]])[0] & set(ids)
+
+            def step(old):
+                U = cut_game(lambda a, q: (old[q] > -inf) if a == "b" else None)
+                payments = {x for x in old if abs(x) != inf} | {0}
+                cur = [-inf if q not in U else inf for q in ids]
+                prior = U
+                # At demand zero all reports succeed. After the largest
+                # payment there are at most h further strict decreases.
+                for y in range(1, max(payments)+h+2):
+                    def evaluate(a, q):
+                        if a == "s":
+                            return q in prior
+                        if a == "?":
+                            return False
+                        if a == "b":
+                            return old[q] >= y
+                        return None
+                    new = cut_game(evaluate)
+                    assert new <= prior
+                    for q in prior-new:
+                        cur[q] = y-1
+                        assert any(0 <= cur[q]-x < h for x in payments)
+                        stats["finite_payments"] += 1
+                    if new == prior and y > max(payments):
+                        break
+                    prior = new
+                else:
+                    raise AssertionError("No constant tail above the payments")
+                return cur
+
+            def certificate(seq, start, period):
+                # All coordinates of these examples are finite in the
+                # candidate range. Coordinate h is the copied report payment.
+                xs = [v+[0] for v in seq]
+                delta = [y-x for x, y in zip(xs[start], xs[start+period])]
+                for i in range(start, start+period):
+                    forms = sorted((v+t, a) for v, a in zip(xs[i], delta)
+                                   for t in range(h))
+                    for (u, a), (v, c) in zip(forms, forms[1:]):
+                        if a > c or (u == v and a != c):
+                            return False
+                    if not set(zip(xs[i+1], delta)) <= set(forms):
+                        return False
+                return True
+
+            seq = []
+            for b in range(18 if example else 4):
+                v = step(seq[-1] if seq else [-inf]*h)
+                seq.append(v)
+                for d in range(7):
+                    assert expanded(b, d) == {q for q in ids if v[q] >= d}
+                    stats["budget_demand_games"] += 1
+            if example:
+                assert all(row[0] == b//2 for b, row in enumerate(seq))
+                # The constant report forms still intersect the growing
+                # forms at budget 4, although the differences repeat.
+                assert not certificate(seq, 4, 2)
+                assert certificate(seq, 10, 2) and not certificate(seq, 10, 1)
+                for i in range(4, len(seq)-2):
+                    assert [x+a for x, a in zip(seq[i], [1, 1, 1, 0])] == seq[i+2]
+            stats["budget_arenas"] += 1
+            return seq
+
+        check([0]*4, [1, 1, 1, 0],
+              [[("?", 3), ("b", 1)], [("b", 2)], [("s", 0)], [("?", 3)]], True)
+        # Every finite demand is possible, although earning forever loses.
+        assert check([0, 0], [1, 0], [[("s", 0), ("?", 1)], [("-", 1)]])[0][0] == inf
+        # S can pass immediately, but a compulsory future spend still matters.
+        assert check([0]*3, [0]*3, [[("?", 1)], [("b", 2)], [("-", 2)]])[0][0] == -inf
+        # An h-vertex chain can collect exactly h-1 units before the test.
+        for h in range(1, 7):
+            chain = [[("s", j+1)] for j in range(h-1)]+[[("?", h-1)]]
+            assert check([0]*h, [0]*h, chain)[0][0] == h-1
+        for _ in range(75):
+            h = rng.randrange(2, 6)
+            check([rng.randrange(2) for _ in range(h)],
+                  [rng.randrange(4) for _ in range(h)],
+                  [[(rng.choice("bs?-"), rng.randrange(h)) for _ in range(2)]
+                   for _ in range(h)])
+
+    def test_joint_resets():
+        """Compare full saturation with a parity game on possible reset exits.
+
+        Letters b and s increment, ! and ? report B and S, r clears both.
+        The colour of a move is that of its source. Budget excess is legal
+        until reported. A reset can discard it without a report.
+        """
+        rng = Random(637)
+        def compare(owner, colors, moves, b, d):
+            h = len(moves)
+            ids = range(h)
+            marks = sorted(set(colors))
+            exits = sorted({(v, i) for row in moves for a, v in row if a == "r"
+                            for i in marks})
+            def solve(cut):
+                # The running maximum is needed only in a single segment.
+                states = list(product(ids, range(b+2), range(d+1),
+                                      [0] if not cut else sorted(set(marks+[0]))))
+                idx = {s: i for i, s in enumerate(states)}
+                win, lose = len(idx), len(idx)+1
+                adj = []
+                for q, u, w, p in states:
+                    row = []
+                    for a, v in moves[q]:
+                        c = max(p, colors[q]) if cut else 0
+                        if a == "r":
+                            if cut:
+                                row.append((v, c))
+                            else:
+                                row.append(idx[v, 0, 0, 0])
+                        elif (a == "!" and u > b) or (a == "?" and w < d):
+                            row.append(lose)
+                        else:
+                            row.append(idx[v, min(b+1, u+(a == "b")),
+                                           min(d, w+(a == "s")), c])
+                    adj.append(row)
+                o = [owner[s[0]] for s in states]+[0, 0]
+                p = [colors[s[0]] for s in states]+[0, 1]
+                def query(allowed):
+                    graph = [[(win if v in allowed else lose) if isinstance(v, tuple)
+                              else v for v in row] for row in adj]
+                    good = regions(o, p, graph+[[win], [lose]])[0]
+                    return {q for q in ids if idx[q, 0, 0, 0] in good}
+                return query
+
+            direct = solve(False)(set())
+            segment = solve(True)
+            # The announcer chooses an allowed set. The opponent can then
+            # take any reset exit in it. An empty offer wins immediately.
+            out = [[] for _ in ids]
+            o, p = [0]*h, [0]*h
+            def add(player, col, dest):
+                o.append(player)
+                p.append(col)
+                out.append(dest)
+                return len(out)-1
+            yes = add(0, 0, [h])
+            no = add(0, 1, [h+1])
+            mark = {(q, c): add(0, c, [q]) for q, c in exits}
+            for size in range(len(exits)+1):
+                for offer in combinations(exits, size):
+                    good = segment(set(offer))
+                    stats["reset_exit_tests"] += 1
+                    if good:
+                        j = add(1, 0, [mark[e] for e in offer] or [yes])
+                        for q in good:
+                            out[q].append(j)
+            for q in ids:
+                if not out[q]:
+                    out[q].append(no)
+            indirect = regions(o, p, out)[0] & set(ids)
+            assert direct == indirect
+            stats["reset_pairs"] += 1
+            stats["reset_wins"] += len(direct)
+            stats["reset_losses"] += h-len(direct)
+            return direct
+
+        # The maximum within a segment can defeat the repeated boundary.
+        assert compare([0, 0], [0, 1], [[("-", 1)], [("r", 0)]], 0, 0) == set()
+        assert compare([0, 0], [1, 2], [[("-", 1)], [("r", 0)]], 0, 0) == {0, 1}
+        # An unreported excess may be cleared. The S demand starts anew.
+        assert 0 in compare([0, 0, 0], [0]*3,
+                            [[("b", 1)], [("r", 2)], [("!", 0)]], 0, 1)
+        assert 0 not in compare([0]*4, [0]*4,
+                                [[("s", 1)], [("?", 2)], [("r", 3)], [("?", 0)]], 0, 1)
+        for _ in range(36):
+            h = rng.randrange(2, 5)
+            o = [rng.randrange(2) for _ in range(h)]
+            c = [rng.randrange(3) for _ in range(h)]
+            edges = [[(rng.choice("bs?!-"), rng.randrange(h)) for _ in range(2)]
+                     for _ in range(h)]
+            for j in range(rng.randrange(1, 3)):
+                edges[j][0] = ("r", rng.randrange(h))
+            for b, d in product(range(3), repeat=2):
+                compare(o, c, edges, b, d)
+
+    test_joint_resets()
+    test_threshold_pairs()
     test_parity_solver()
     test_envelope()
     test_language_gaps()
@@ -3288,6 +3504,58 @@ def ordered_histories():
         direct = (1 not in events or 2 in events) and max(p for _, p in period) % 2 == 0
         assert permutation_period(period) == direct
         stats["public_event_periods"] += 1
+
+    def conditional(prefix, period):
+        # Event 0 is the dummy, 1..3 mark right priorities, then two
+        # increment/reset pairs. A bad public parity waives only right parity.
+        order = list(range(8))
+        peaks = [0]*8
+
+        def block(letters):
+            outputs = []
+            for pub, right, a, b in letters:
+                events = [0, right+1]
+                if a:
+                    events.append(3+a)
+                if b:
+                    events.append(5+b)
+                for event in events:
+                    if not event:
+                        peaks[:] = [max(pub, x) for x in peaks]
+                    j = order.index(event)
+                    U = set(order[:j+1])
+                    good = (4 not in U or 5 in U) and (6 not in U or 7 in U)
+                    priorities = [x-1 for x in U if 1 <= x <= 3]
+                    even = bool(priorities) and max(priorities) % 2 == 0
+                    good = good and (peaks[j] % 2 == 1 or even)
+                    # Odd output is larger within a pair. At the decisive
+                    # pair every recurring hit has the same truth value.
+                    outputs.append(2*(4*j+peaks[j])+int(not good))
+                    order.insert(0, order.pop(j))
+                    peaks[j] = 0
+            return max(outputs)
+
+        if prefix:
+            block(prefix)
+        seen, maxima = {}, []
+        while (tuple(order), tuple(peaks)) not in seen:
+            seen[tuple(order), tuple(peaks)] = len(maxima)
+            maxima.append(block(period))
+        start = seen[tuple(order), tuple(peaks)]
+        p, r, first, second = zip(*period)
+        direct = (max(p) % 2 == 1 or max(r) % 2 == 0)
+        direct = direct and all(1 not in a or 2 in a for a in (first, second))
+        assert (max(maxima[start:]) % 2 == 0) == direct
+        stats["conditional_accept" if direct else "conditional_reject"] += 1
+
+    alphabet = list(product(range(4), range(3), range(3), range(3)))
+    for pair in product(alphabet, repeat=2):
+        conditional((), pair)
+    gen = Random(613)
+    for _ in range(1500):
+        conditional(gen.choices(alphabet, k=gen.randrange(1, 6)),
+                    gen.choices(alphabet, k=gen.randrange(3, 10)))
+    assert stats["conditional_accept"] and stats["conditional_reject"]
     return {"status": "PASS", "counts": dict(stats)}
 
 

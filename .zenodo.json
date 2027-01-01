@@ -1,9 +1,5 @@
 {
-  "title": "Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata",
-  "upload_type": "publication",
-  "publication_type": "preprint",
-  "publication_date": "2026-12-29",
-  "license": "cc-by-4.0",
+  "title": "Deciding Domination for Alternating Distance–Parity Tree Automata with Independent Counters",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,28 +10,35 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For two one-way alternating distance–parity automata on full infinite binary trees, we decide whether for every right cap m there is a left cap n that works on the whole right sublevel. The automata use unrestricted parity and any finite number of independent, unguarded increment, idle and reset counters. On success the least left cap is computable. On failure one can compute a right sublevel with regular counterexamples to every left cap. This includes uniform boundedness. We also decide eventual constancy on a regular language, computing the least cutoff and the limit. The one-way decisions take at most triply exponential time on explicit descriptions. For fixed automata with a left counters and k right counters, domination gives a bound 2^{O((m+1)^k)} on the least left cap. For a nondeterministic B right side, O((m+1)^{ak}) suffices, with examples attaining the degree for a = 1 and k ≥ 1. The results include checked B and dual S sublevels.\n\nIf the same strategy must keep B reports at most n and S reports strictly above n, nondeterministic uniform universality is Σ⁰₁-complete and stabilization without a monotonicity promise is Σ⁰₂-complete with one pair, no resets and at most one report per counter per play. On increasing families stabilization is Σ⁰₂-complete with one pair under alternation or two with resets under nondeterminism.\n\nThe archived Lean 4 companion proves all twenty numbered statements in the totalized model with the original estimates. The last three use numerical codes of finite transition tables with primitive recursive reductions and classical choice for fixed finite enumerations. The sharper interval and growth estimates, the time analysis, one-pair stabilization argument without monotonicity, other unnumbered variants, general code extraction and the independent finite checks are outside its scope.",
+  "version": "1.2.2",
+  "publication_date": "2026-12-29",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "First released on 2026-12-29 under the title \"Uniform Decidability of Boundedness for Multi-Counter Distance-Parity Tree Automata\" (v1 DOI: 10.5281/zenodo.25757615); We decide domination for one-way alternating distance–parity automata on full infinite binary trees. Given their costs $f$ and $g$, the question is whether $f$ is bounded on $\\{t:g(t)\\le m\\}$ for every natural number $m$. Both automata allow arbitrary parity and finitely many independent, unguarded counters that can increment, remain idle or reset. By lowering the bound to be refuted for $f$, we can use a fixed number of copies per position even when histories reaching the same state at the same node require different replies. We retain distinct counter vectors for $g$ until we have eliminated the bound for $f$. On explicit inputs, domination, uniform boundedness and stabilization of sublevels on regular languages take at most triply exponential time. Under domination we compute the least bound on $f$ for each $m$. For fixed automata $A,B$ with $a$ counters for $f$ and $k$ for $g$, the least bound is $O_{A,B}((m+1)^{ak})$ if $B$ is a nondeterministic B automaton. The degree is optimal for $a=1$ and $k\\ge1$. If one run must keep B reports at most $n$ and S reports above $n$, nondeterministic stabilization with one counter of each kind and only joint resets is $\\Sigma^0_1$-complete under the promise that the family is increasing and $\\Sigma^0_2$-complete without that promise. A companion Lean 4 archive formalizes the twenty numbered results in the totalized model.",
+  "keywords": [
+    "distance–parity automata",
+    "cost functions",
+    "domination",
+    "independent counters",
+    "infinite trees"
+  ],
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25757614",
-      "scheme": "doi",
       "relation": "isVersionOf",
-      "resource_type": "publication-preprint"
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25777255",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
     },
     {
       "identifier": "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata",
-      "scheme": "url",
       "relation": "isSupplementedBy",
-      "resource_type": "software"
+      "scheme": "url"
     }
-  ],
-  "contributors": [
-    {
-      "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485",
-      "type": "ContactPerson",
-      "email": "qianpeng@student.unimelb.edu.au"
-    }
-  ],
-  "version": "1.2.1"
+  ]
 }

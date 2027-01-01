@@ -1,24 +1,22 @@
-# Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata
+# Deciding Domination for Alternating Distance–Parity Tree Automata with Independent Counters
 
 [Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026
 
-[Manuscript source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Published edition and companion](https://zenodo.org/records/25777255)
-
-The [first release](https://zenodo.org/records/25757615) was titled *Uniform Decidability of Boundedness for Multi-Counter Distance–Parity Tree Automata*. This source edition keeps the original release date. It adds an interval argument for the common bound, a sharper correction bound and explicit time estimates. The published PDF belongs to the linked edition. Use `main.tex` for the text here.
+[Manuscript source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Public repository](https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata) · [Publication record](https://doi.org/10.5281/zenodo.25757614) · [Lean 4 proofs and verification records](https://zenodo.org/records/25776028)
 
 ## Results
 
 On full infinite binary trees, let $f$ and $g$ be the costs of two one-way alternating parity automata. The input specifies any finite number of independent counters. They can increment, idle and reset. Numerical values do not guard transitions. A strategy may depend on the entire tree, and its bound must hold on every play.
 
-- **Uniform boundedness.** Sections 2–8 decide whether one bound suffices on all trees and compute a witness on success. The simultaneous response construction works on arbitrary trees.
-- **Domination.** Section 9 decides whether for every $m$ there is an $n$ such that $g(t)\le m$ implies $f(t)\le n$ for every tree $t$. On success one can compute the least such $n$ for each $m$. On failure one can compute a single $m$ and, for each $n$, a regular counterexample. Mutual domination gives equivalence. The case $g=0$ gives uniform boundedness.
+- **Domination.** Theorem 14 (Section 8) decides the boundedness preorder. For every right cap $m$, is there a left cap $n$ such that $g(t)\le m$ implies $f(t)\le n$ on every tree $t$? On success one can compute the least such $n$ for each $m$. On failure one can compute a single $m$ and, for each $n$, a regular counterexample. Mutual domination gives equivalence.
+- **Uniform boundedness.** The case $g=0$ asks whether one bound works on all trees. Sections 2–7 decide this case and compute a witness on success. The simultaneous response construction works on arbitrary trees.
 - **Eventual constancy.** Section 10 decides stabilization of the sublevels on any given regular input language. It computes the least cutoff and a limit automaton on success. On failure every proposed cutoff has a regular witness of finite cost above it.
 
-These decisions include checked B costs and dual S sublevels. On explicit one-way inputs the three decisions take at most triply exponential time. Four exponentials suffice for minimization. These are upper bounds. For fixed automata with $a$ left and $k$ right counters, domination implies a bound $2^{O((m+1)^k)}$ on the least left cap. For a nondeterministic B right side the bound is $O((m+1)^{ak})$, with examples attaining the degree when $a=1$ and $k\ge 1$. An alternating B-Büchi right side also admits a polynomial bound.
+Section 9 bounds the least correction. Section 11 analyzes the decision procedures. For explicit one-way descriptions, all three decisions take at most triply exponential time, including checked B and dual S sublevels. For fixed automata with $a$ left and $k$ right counters, domination implies that the least left cap is at most $2^{O((m+1)^k)}$. For a nondeterministic B automaton on the right, $O((m+1)^{ak})$ suffices, with optimal degree for $a=1$ and $k\ge 1$. An alternating B-Büchi right side also gives a polynomial bound.
 
 ## One strategy at a shared threshold
 
-Section 11 requires the same strategy to keep every B report at most $n$ and every S report strictly above $n$.
+Section 12 requires the same strategy to keep every B report at most $n$ and every S report strictly above $n$.
 
 | Model | Task and hypothesis | Result |
 | --- | --- | --- |
@@ -26,40 +24,75 @@ Section 11 requires the same strategy to keep every B report at most $n$ and eve
 | Nondeterministic, two pairs | Stabilization, increasing | $\Sigma^0_2$-complete |
 | Nondeterministic, one pair | Uniform universality | $\Sigma^0_1$-complete even on increasing families with union all trees |
 | Nondeterministic, one pair | Stabilization, no monotonicity promise | $\Sigma^0_2$-complete even when each tree misses at most one level |
-| Nondeterministic, one pair | Stabilization, increasing | Undecidable even with a fixed proper regular union |
+| Nondeterministic, one pair | Stabilization, increasing | $\Sigma^0_1$-complete with joint resets, even without resets and with a fixed proper regular union |
 
-The one-pair reductions use no resets and at most one non-destructive report per counter per play. The two-pair construction uses repeated reports and resets. For an increasing family with a promised, given regular union, stabilization is semidecidable by testing equality with that union. The exact classification for an increasing nondeterministic one-pair family with no given union is left undecided here.
+Increasingness in the last row is a promise. Each reset, if present, clears both counters at once. Section 12.4 allows arbitrarily many non-destructive reports in its upper bound. For any given regular restriction, the pairs $(b,d)$ admitting some tree with one run meeting B at most $b$ and S at least $d$ on every branch form an effectively Presburger-definable set. For a candidate cutoff $N$, the restriction is the complement of level $N$ and the test uses $(b,d)=(m,m+1)$. No description of the union is required. This test concerns existence on a regular restriction. It does not construct an automaton for the unrestricted union.
+
+The one-pair hardness constructions need no resets and at most one report per coordinate per play. The two-pair construction uses repeated reports and resets. For an increasing nondeterministic one-pair family **with independent resets**, the exact complexity without a supplied union remains open. The problem is undecidable and lies in $\Sigma^0_2$.
 
 ## Formalization
 
-The [Lean 4 companion](MulticounterDistanceParity-lean4.tar.gz) proves all twenty numbered statements in the totalized model of Section 2 with the original estimates. It comprises 205 modules and 1,088 theorem roots. The independent kernel check recorded there covers 16,573 declarations including dependencies. For Theorems 18–20 both membership and hardness concern numerical codes of finite transition tables. This includes the separate undecidability result with a fixed proper regular union. The proofs use an alternative trace encoding, bounded graph searches and `Classical.choice` for fixed finite enumerations. For each source predicate the map from input indices to table codes is proved primitive recursive.
+[Zenodo record 25776028](https://zenodo.org/records/25776028) contains the Lean 4 sources, exported proof terms, statement map and verification records for the [archived manuscript](https://zenodo.org/records/25776028/files/main.tex). The whole-file checksum in the records identifies that manuscript. The 20 numbered statements here match the archived ones byte for byte, including the labels and displays. This comparison checks the statements only.
 
-The twenty numbered statements are unchanged here. The sharper interval and growth estimates, time analysis, one-pair stabilization argument without monotonicity, other unnumbered variants, general code extraction and the independent tests in `verify.py` are outside the formalization.
+The archive maps the 20 results to declarations in the totalized model with the original bounds. For ordered reports, the formal proof uses uniform cost comparisons and separate exact level tests for minimization. Theorems 18–20 concern numerical codes for finite transition tables. The proofs use a different trace encoding, bounded graph searches and `Classical.choice` for fixed finite enumerations. The map from indices to table codes is primitive recursive for each fixed source predicate. The unnumbered refinements, including the sharper width and growth estimates, the quadratic bound within a stable class, time analysis, the two-threshold Presburger argument and both unnumbered one-pair stabilization results, lie outside this coverage. The same holds for general code extraction and the Python tests.
 
-The [published evidence](https://zenodo.org/records/25777255) supplies the proof sources, two recorded builds and the checked export. This copy maps the unchanged numbered statements to their current locations and updates the integrity checks. Its README distinguishes the portable replay settings from the archived build records. The paper manifest and the detached archive checksum are separate because the companion records the paper manifest digest.
+<details>
+<summary>Verify the archived evidence and compare the numbered statements</summary>
 
-## Reproduction
+### Checking the archived evidence
 
-From this directory, with an empty destination for the companion, run
+From [Zenodo record 25776028](https://zenodo.org/records/25776028), download the Lean 4 archive and [main.tex](https://zenodo.org/records/25776028/files/main.tex) into a new directory, separate from the working copy. Save the archive as `proofs.tar.gz`. Check the downloads against the record. The archive's SHA-256 is `9dcb1a307efb2101ac5588bd3255bb9b84390d742afe5e58081ec2e575878488`. From that directory, using Python 3.12 or later with `lzma`, run
 
 ~~~sh
-shasum -a 256 -c SHA256SUMS.txt
-shasum -a 256 -c companion.sha256
 mkdir companion
-tar -xzf MulticounterDistanceParity-lean4.tar.gz -C companion
+python3 -I -B -m tarfile --filter data -e proofs.tar.gz companion
 python3 -I -B -W error companion/verify_artifact.py main.tex
 python3 -I -B -W error companion/coverage.py main.tex
-python3 -I -B -W error verify.py
-python3 -I -B -W error verify.py --extended
 ~~~
 
-The first two Python commands check integrity and statement correspondence. They do not run a proof kernel. The finite checks use the Python standard library with assertions enabled. They exercise parity games, routing, counters, mixed-threshold constructions, the interval argument, ordered history trees and the combined priority monitor. Appendix B explains their scope. The decision procedures and the reductions are mathematical proofs.
+These scripts check the archived sources, statement inventory, exported terms and recorded logs. They do not rerun the kernel. The extracted `SCOPE.md` describes the hypotheses and proof of each result.
 
-To typeset the manuscript with a populated Tectonic cache, run `tectonic --only-cached -Z deterministic-mode main.tex` from the same directory.
+### Comparing the numbered statements
+
+Save the following as a standalone Python script and pass it the archived TeX path followed by the revised TeX path. The first assertion identifies the source in the linked deposit. Run with assertions enabled.
+
+~~~python
+from hashlib import sha256
+from pathlib import Path
+import re
+import sys
+
+archived, revised = (Path(p).read_bytes() for p in sys.argv[1:])
+assert sha256(archived).hexdigest() == "f924eb11b3227b4e86641cf023ca820f56650b6ad130077eda01aa83fb196fb9"
+pattern = rb'\\begin\{(theorem|lemma|proposition|corollary)\}.*?\\end\{\1\}'
+
+def blocks(data):
+    return [m[0] for m in re.finditer(pattern, data, re.S)]
+
+original = blocks(archived)
+assert len(original) == 20 and original == blocks(revised)
+print("All 20 numbered statements match byte for byte.")
+~~~
+
+</details>
+
+## Finite checks
+
+From the working copy, run the standard-library tests with assertions enabled.
+
+~~~sh
+python3 -B -W error verify.py
+~~~
+
+The five suites cover boundedness, domination, stabilization and shared thresholds, ordered right histories, and intervals in the word game. The event-permutation tests include conditional right parity and two independent increment–reset implications. For the reset-free threshold test the script compares spending and earning steps with a full product on the remaining budget and demand. A periodic example tests both premature and valid extrapolation. The joint-reset tests compare exit sets labelled by segment maxima with full saturation. The optional `--extended` flag adds larger finite checks. Appendix B explains the limits of the finite evidence.
 
 ## Related work
 
-The [parity-index paper](https://doi.org/10.5281/zenodo.25757170) and its [expanded text](https://zenodo.org/records/25776852) supply the adjacent-index, ordinal-region and summary methods adapted here. Independent counters require handling compulsory interruptions and resets with arbitrary interval maxima. The decision part of the word game specializes [Colcombet’s habilitation, Proposition 7.42](https://frec.labri.fr/uploads/Site/FREC-D6.pdf#page=143). Sections 6–7 give a direct proof with an explicit bound.
+The [archived parity-index paper](https://doi.org/10.5281/zenodo.25776852) gives the adjacent indices and ordinal regions in the proof of Theorem 4 and the unconditional word game in Lemma 5. Sections 6.1–6.2 give the $2c$ realization estimate and the colouring of cuts. Section 6.6 bounds each unstable list separately.
+
+Here Lemma 11 proves the quadratic cut estimate $\gamma(r)=1+r(r+1)/2$ directly in terms of $d(J)=|\{x\in J:x^2\in J\}|$, and Section 7.4 uses an interval-configuration argument that counts the strategy size $Q_0$ only once. For the matrix monoid $\mathcal M$ and a winning strategy with $Q_0$ reachable configurations at round boundaries, the resulting word-game cap is at most $2(3^{|\mathcal M|}Q_0-1)$.
+
+In the present paper compulsory increments can interrupt a simulation and lower resets can continue during the induction. Theorem 14 needs a conditional word test, a fair continuation after every public prefix and a delayed update of the right strategy. The decision part of the word game specializes [Colcombet’s habilitation, Proposition 7.42](https://www.irif.fr/~colcombe/Publications/habilitation-colcombet_v1.1.pdf#page=141).
 
 ## Author contributions and use of AI
 
