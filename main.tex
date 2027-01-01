@@ -1,7 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[inner=29mm,outer=29mm,top=26mm,bottom=28mm,footskip=13mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
-\usepackage{unicode-math}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \AtBeginDocument{\renewcommand{\setminus}{\mathbin{\backslash}}}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Deciding Domination for Alternating Distance--Parity Tree Automata with Independent Counters},
@@ -46,7 +47,6 @@ with Independent Counters}
 \makeatother
 \maketitle
 \begin{abstract}
-\begin{abstract}
 We decide domination for one-way alternating distance--parity automata on full infinite binary trees. Given their costs $f$ and $g$, the question is whether $f$ is bounded on $\{t:g(t)\le m\}$ for every natural number $m$. Both automata allow arbitrary parity and finitely many independent, unguarded counters that can increment, remain idle or reset.
 
 By lowering the bound to be refuted for $f$, we can use a fixed number of copies per position even when histories reaching the same state at the same node require different replies. We retain distinct counter vectors for $g$ until we have eliminated the bound for $f$.
@@ -54,7 +54,6 @@ By lowering the bound to be refuted for $f$, we can use a fixed number of copies
 On explicit inputs, domination, uniform boundedness and stabilization of sublevels on regular languages take at most triply exponential time. Under domination we compute the least bound on $f$ for each $m$. For fixed automata $A,B$ with $a$ counters for $f$ and $k$ for $g$, the least bound is $O_{A,B}((m+1)^{ak})$ if $B$ is a nondeterministic B automaton. The degree is optimal for $a=1$ and $k\ge1$.
 
 If one run must keep B reports at most $n$ and S reports above $n$, nondeterministic stabilization with one counter of each kind and only joint resets is $\Sigma^0_1$-complete under the promise that the family is increasing and $\Sigma^0_2$-complete without that promise.
-\end{abstract}
 \end{abstract}
 
 \section{Introduction}
