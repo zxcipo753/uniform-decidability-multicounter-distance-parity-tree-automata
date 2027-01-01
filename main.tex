@@ -1,8 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[inner=29mm,outer=29mm,top=26mm,bottom=28mm,footskip=13mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{unicode-math}
 \AtBeginDocument{\renewcommand{\setminus}{\mathbin{\backslash}}}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Deciding Domination for Alternating Distance--Parity Tree Automata with Independent Counters},
@@ -1552,7 +1551,7 @@ The script compares finite-control scans for~\eqref{eq:event} and~\eqref{eq:erro
 
 \subsection{Formalized results and analytic refinements}
 
-The \href{https://doi.org/10.5281/zenodo.25757614}{Lean~4 archive} records kernel verification of the twenty numbered results for the \href{https://doi.org/10.5281/zenodo.25757614/files/main.tex}{archived manuscript}, in the totalized model with the original bounds. For ordered reports the formal proofs transfer boundedness by uniform cost comparisons and use separate exact level tests for minimization. The direct translations in Section~\ref{sec:variants} preserve each level. For Theorems~\ref{thm:onealt}--\ref{thm:twopair} the formalization uses numerical codes for finite transition tables, an alternative trace encoding, bounded graph searches and \texttt{Classical.choice} for fixed finite enumerations. For each fixed source predicate the map on indices is primitive recursive.
+The \href{https://zenodo.org/records/25776028}{Lean~4 archive} records kernel verification of the twenty numbered results for the \href{https://zenodo.org/records/25776028/files/main.tex}{archived manuscript}, in the totalized model with the original bounds. For ordered reports the formal proofs transfer boundedness by uniform cost comparisons and use separate exact level tests for minimization. The direct translations in Section~\ref{sec:variants} preserve each level. For Theorems~\ref{thm:onealt}--\ref{thm:twopair} the formalization uses numerical codes for finite transition tables, an alternative trace encoding, bounded graph searches and \texttt{Classical.choice} for fixed finite enumerations. For each fixed source predicate the map on indices is primitive recursive.
 
 The sharper width estimate, the $2c$ realization bound, the refined cut count, the quadratic estimate within a stable class and the linear dependence on strategy size are analytic refinements of the numbered statements. The growth bounds, time analysis, two-threshold Presburger description and its promise classification, and the one-exception construction also lie outside the archived proofs. The archive certifies neither general code extraction nor the finite tests.
 

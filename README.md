@@ -1,8 +1,8 @@
 # Deciding Domination for Alternating Distance–Parity Tree Automata with Independent Counters
 
-[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026
+[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · First released December 29, 2026 · Release v1.2.3 (synchronized packaging revision, January 1, 2027 UTC)
 
-[Manuscript source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Public repository](https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata) · [Publication record](https://doi.org/10.5281/zenodo.25757614) · [Lean 4 proofs and verification records](https://zenodo.org/records/25776028)
+[Manuscript source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [License](LICENSE) · [Public repository](https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata) · [Publication record](https://doi.org/10.5281/zenodo.25757614) · [Lean 4 proofs and verification records](https://zenodo.org/records/25776028)
 
 ## Results
 
@@ -97,3 +97,13 @@ In the present paper compulsory increments can interrupt a simulation and lower 
 ## Author contributions and use of AI
 
 Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
+
+## Release history (UTC) & license
+
+- **v1.0.0** (2026-12-29 14:15 UTC, [Zenodo 25757615](https://doi.org/10.5281/zenodo.25757615)): Initial release under the boundedness title (nondeterministic right-hand comparison).
+- **v1.1.0** (2026-12-29 15:37 UTC, [25760380](https://doi.org/10.5281/zenodo.25760380)): Unrestricted two-sided alternating comparison (all 20 numbered statements, including Theorem 14).
+- **v1.1.2 / v1.2.0** (2026-12-30, [25776028](https://doi.org/10.5281/zenodo.25776028), [25777255](https://doi.org/10.5281/zenodo.25777255)): Lean 4 verification archive for the 20 numbered statements.
+- **v1.2.2** (2027-01-01 UTC, [25857627](https://doi.org/10.5281/zenodo.25857627)): Domination title and two-parameter Presburger description. The historical GitHub tag (`main.tex` `60ad22ff...`) retained a nested `abstract` wrapper and `unicode-math`, while the Zenodo/release upload (`1c475f72...`) removed the duplicate abstract with a mismatched `SHA256SUMS.txt` PDF digest.
+- **v1.2.3** (2027-01-01 UTC): Synchronized single-commit packaging release removing the duplicate `abstract` environment while retaining `unicode-math` for clean Unicode math extraction, fixing the Zenodo archive links in Appendix B, adding the standalone CC BY 4.0 `LICENSE` file, and publishing one unified `SHA256SUMS.txt` across GitHub and Zenodo. All 20 numbered theorem/lemma/proposition/corollary statements and the Lean 4 companion archive (`MulticounterDistanceParity-lean4-e2e-v120.tar.gz`, SHA-256 `ecc7e6aa0ffa3554000ac88e23f12f55a240772bfa6001a84d8f54e7c8f609fe`) are preserved unchanged.
+
+The manuscript, verification scripts, and companion archive are distributed under [CC BY 4.0](LICENSE) ([license text](https://creativecommons.org/licenses/by/4.0/)).

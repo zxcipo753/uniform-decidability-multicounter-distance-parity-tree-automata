@@ -10,8 +10,8 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.2.2"
-date-released: "2026-12-29"
+version: "1.2.3"
+date-released: "2027-01-01"
 doi: "10.5281/zenodo.25757614"
 license: CC-BY-4.0
 repository-code: "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata"
@@ -26,8 +26,9 @@ preferred-citation:
     - family-names: "Wu"
       given-names: "Peiwei"
       orcid: "https://orcid.org/0009-0008-3096-1669"
-  version: "1.2.2"
-  date-released: "2026-12-29"
+  version: "1.2.3"
   year: 2026
+  month: 12
+  date-published: "2026-12-29"
   doi: "10.5281/zenodo.25757614"
   url: "https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata"
