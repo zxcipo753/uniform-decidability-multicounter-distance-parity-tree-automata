@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ParityChallenge",
+  "solution_module": "ParitySolution",
+  "theorem_names": [
+    "Parity.positive_decision",
+    "Parity.nondeterministic_decision",
+    "Parity.uniform_boundedness",
+    "Parity.alternating_stabilization",
+    "Parity.nondeterministic_universality",
+    "Parity.nondeterministic_stabilization"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

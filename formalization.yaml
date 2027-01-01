@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: "Deciding Domination for Alternating Distance–Parity Tree Automata with Independent Counters"
+  description: "For alternating and nondeterministic multi-counter distance-parity automata on full infinite binary trees (indexed by finite binary addresses List Bool -> S in reversed history convention) equipped with finitely many independent, unguarded counters that can increment, stay idle, or reset, ParityChallenge declares six targets split between decidable uniform boundedness and undecidable threshold classifications: (1) uniform decidability of uniform boundedness (existence of an Option Nat common bound across winning runs or strategies) via positive_decision, nondeterministic_decision, and uniform_boundedness; and (2) exact arithmetical completeness classifications (Sigma^0_2 and Sigma^0_1) establishing undecidability of shared mixed-threshold stabilization and uniform universality via alternating_stabilization, nondeterministic_universality, and nondeterministic_stabilization. Two-automaton domination (compare_levels) and least relative stabilization cutoffs (first_cutoff) remain outside ParityChallenge in the companion repository."
+  url: https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  corresponding_author: Qian Peng
+  contact: qianpeng@student.unimelb.edu.au
+  license: MIT
+  license_note: "MIT covers this Lean 4 repository snapshot; the Zenodo preprint retains Creative Commons Attribution 4.0 International (CC BY 4.0)."
+
+classification:
+  arxiv: [cs.FL, cs.LO, math.LO]
+  msc2020: ["03D05", "68Q45", "68Q70"]
+
+sources:
+  - type: paper
+    title: "Deciding Domination for Alternating Distance–Parity Tree Automata with Independent Counters"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25857627"
+    location: "Zenodo v1.2.2, 29 December 2026"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Concept DOI 10.5281/zenodo.25757614. Upstream manuscript main.tex at repository https://github.com/zxcipo753/uniform-decidability-multicounter-distance-parity-tree-automata commit a0f892065913eea7b86f77a203b84fbd6ddf8972. Shares all twenty numbered Theorem/Lemma/Corollary/Proposition environments verbatim with v1.1.1 while updating the title and adding nine unnumbered Fact statements and the full Lean companion archive."
+  - type: paper
+    title: "Uniform Decidability of Boundedness, Domination, and Eventual Constancy for Multi-Counter Distance–Parity Tree Automata"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25764058"
+    location: "Zenodo v1.1.1, 29 December 2026"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Earlier v1.1.1 text sharing all 20 numbered statements verbatim with v1.2.2 (with 7 numbered results formalized at v1.1.1 and all 20 completed by v1.2.2)."
+  - type: paper
+    title: "Uniform Decidability of the Nondeterministic Rabin–Mostowski Parity Index Problem for Regular Languages of Infinite Trees"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25776852"
+    location: "Zenodo preprint, 29 December 2026"
+    relationship: background
+    note: "Direct predecessor establishing uniform decidability of the nondeterministic parity index on infinite trees."
+  - type: paper
+    title: "Regular cost functions over finite trees"
+    authors: [Thomas Colcombet, Christof Löding]
+    id: "doi:10.1109/LICS.2010.36"
+    location: "LICS 2010"
+    relationship: background
+    note: "Cost tree automata and boundedness over finite trees."
+  - type: paper
+    title: "Two-way cost automata and cost logics over infinite trees"
+    authors: [Achim Blumensath, Thomas Colcombet, Denis Kuperberg, Paweł Parys, Michael Vanden Boom]
+    id: "doi:10.1145/2603088.2603104"
+    location: "CSL-LICS 2014"
+    relationship: background
+    note: "Profile construction and boundedness/domination framework over infinite trees."
+  - type: paper
+    title: "The complexity of boundedness for guarded logics"
+    authors: [Michael Benedikt, Balder ten Cate, Thomas Colcombet, Michael Vanden Boom]
+    id: "doi:10.1109/LICS.2015.36"
+    location: "LICS 2015"
+    relationship: background
+    note: "Boundedness and domination background in guarded logics and distance automata."
+  - type: paper
+    title: "Weak cost monadic logic over infinite trees"
+    authors: [Michael Vanden Boom]
+    id: "doi:10.1007/978-3-642-22993-0_52"
+    location: "MFCS 2011, LNCS 6907"
+    relationship: background
+    note: "Cost MSO and infinite-tree distance-parity models."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: "Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting."
+
+review:
+  status: agent-reviewed
+  notes: "Compiled and checked on Linux Lean 4.35.0 via lake --wfail build, lake comparator comparator.json, and con-ron --verified, alongside an independent editorial pre-audit against the cited manuscript and formalization metadata contract prior to remote branch publication."
+
+scope:
+  included: "ParityChallenge declares six targets drawn from Theorems 1, 18, 19, and 20: Parity.positive_decision, Parity.nondeterministic_decision, Parity.uniform_boundedness (uniform boundedness decision in three presentations), and Parity.alternating_stabilization, Parity.nondeterministic_universality, Parity.nondeterministic_stabilization (Sigma^0_2 and Sigma^0_1 hardness/completeness under shared mixed thresholds). Auxiliary matrix, Boolean encoding, rank/width/slot bound, and bounded transition-table proofs used inside these statements reside in ParityChallenge."
+  conventions: "Trees are maps List Bool -> S over all finite binary addresses (with reversed history order). Priorities range over [0, d] with the largest recurring priority required even; k >= 0 independent unguarded counters start at zero and can idle, increment, or reset per transition. In Theorem 1, Option Nat decision procedures return none iff uniform boundedness fails and some n as a common valid cap (no minimality claim), using the explicit coarse cutoff 2(p+1) max(3(q+1), 5^(|M|^2)+1)^p and H(n) = (F_k(W, d, n)+1)^k - 1 (for k > 0); recColour assigns 2j+1 on failure (matching the parity behavior of manuscript 2j-1), and trueGuard enforces bounded prefix checking over totalized offer/reply tables (Nonempty R). In Theorems 18-20, Mixed lists allow ordered increments, resets, idle, and reports (B <= n and S > n persisted across resets); singlePair disables resets and enforces at most one report per counter per move, with completeness shown via totalized primitive-recursive many-one reductions on all source indices."
+  excluded: "Numbered results 2-17 (projection, simultaneous response, one-unit shift, segment, compression, arena implications, word game, two estimates, stability, cuts, conditional test, regular counterexamples, domination, right game, relative constancy, and envelope), the domination/constancy wrappers compare_levels and first_cutoff (proved in Parity / ParitySolution using distinct domain predicates), all nine unnumbered Fact environments added in v1.2.2 (domain entries, interval realization, resets, right histories, ordered trees, one-pair joint-reset Presburger Sigma^0_1/Sigma^0_2 classifications, exit values, periodicity, and one exceptional level), quantitative size/runtime bounds, 2c realization, refined cuts, and the alternative display trace encoding remain outside comparator coverage."
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+
+known_gaps:
+  - "Deciding two-automaton domination (compare_levels, forall m exists n forall t, g(t) <= m -> f(t) <= n) and computing minimal relative stabilization cutoffs (first_cutoff) are not exported in ParityChallenge (they stay in ParitySolution)."
+  - "Numbered results 2-17, the nine unnumbered Fact environments (including joint-reset Presburger Sigma^0_1/Sigma^0_2 classifications), and quantitative runtime/bound improvements are outside this Challenge interface."
